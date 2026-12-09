@@ -1,0 +1,1408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#1c1917">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="SOWEARS POS">
+    <title>SOWEARS — Staff Inventory & Live Price Scanner</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- PapaParse for fast ERP CSV parsing -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+    <!-- HTML5-QRCode for mobile camera barcode scanning -->
+    <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Inter Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f5f5f4;
+            -webkit-tap-highlight-color: transparent;
+        }
+        #reader video {
+            border-radius: 0.75rem;
+            object-fit: cover;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="text-stone-900 min-h-screen flex flex-col max-w-md mx-auto bg-white shadow-xl border-x border-stone-200">
+
+    <!-- Top App Header -->
+    <header class="bg-stone-900 text-white px-4 py-3.5 sticky top-0 z-30 flex items-center justify-between shadow-md">
+        <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-xl bg-emerald-500 text-stone-950 font-extrabold flex items-center justify-center text-base tracking-tighter shadow-inner">
+                SW
+            </div>
+            <div>
+                <h1 class="font-bold text-sm tracking-wider uppercase leading-none">SOWEARS POS</h1>
+                <p class="text-[11px] text-stone-400 mt-1 flex items-center gap-1.5">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 inline-block" id="cloud-dot"></span>
+                    <span id="header-subtitle">GitHub + sowears.net Sync</span>
+                </p>
+            </div>
+        </div>
+
+        <!-- Live Sync Pill (GitHub Stock + Shopify Prices) -->
+        <button onclick="syncAllData(true)" id="sync-btn" class="flex items-center gap-1.5 bg-stone-800 hover:bg-stone-700 active:scale-95 transition px-2.5 py-1.5 rounded-lg border border-stone-700 text-xs font-semibold text-emerald-400">
+            <i data-lucide="refresh-cw" class="w-3.5 h-3.5" id="sync-icon"></i>
+            <span id="sync-text">Syncing...</span>
+        </button>
+    </header>
+
+    <!-- Non-blocking Toast Banner -->
+    <div id="toast-banner" class="hidden fixed top-16 left-1/2 -translate-x-1/2 z-50 w-[92%] max-w-sm bg-stone-900 text-white px-4 py-3 rounded-xl shadow-2xl border border-stone-700 flex items-center gap-3 transition-all">
+        <i data-lucide="info" class="w-5 h-5 text-emerald-400 shrink-0"></i>
+        <p class="text-xs font-medium leading-snug" id="toast-message">Notification</p>
+    </div>
+
+    <!-- Main Scrollable Viewport -->
+    <main class="flex-1 overflow-y-auto pb-24">
+
+        <!-- ========================================== -->
+        <!-- TAB 1: STAFF SCANNER VIEW                  -->
+        <!-- ========================================== -->
+        <section id="view-scanner" class="p-4 space-y-4">
+
+            <!-- Barcode Scanner & Search Box -->
+            <div class="bg-stone-50 border border-stone-200 rounded-2xl p-3.5 shadow-sm space-y-3">
+                <div class="flex items-center justify-between">
+                    <label for="barcode-input" class="text-[11px] font-bold uppercase tracking-wider text-stone-500">
+                        Scan Tag or Search Item
+                    </label>
+                    <span class="text-[10px] font-bold text-emerald-800 bg-emerald-100 px-2 py-0.5 rounded-full">
+                        Auto-strips leading 0s
+                    </span>
+                </div>
+
+                <!-- Manual Input + Search Button -->
+                <div class="flex gap-2">
+                    <div class="relative flex-1">
+                        <input
+                            type="text"
+                            id="barcode-input"
+                            inputmode="text"
+                            placeholder="Scan 0005735, DesignNo, or Name..."
+                            class="w-full pl-3.5 pr-9 py-3 bg-white border-2 border-stone-300 focus:border-stone-900 rounded-xl text-sm font-semibold tracking-wide outline-none transition"
+                            onkeydown="if(event.key === 'Enter') handleManualLookup()"
+                        >
+                        <button onclick="clearSearch()" id="clear-btn" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-stone-400 hover:text-stone-700 p-1">
+                            <i data-lucide="x-circle" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                    <button onclick="handleManualLookup()" class="bg-stone-900 hover:bg-stone-800 active:scale-95 text-white px-4 rounded-xl font-semibold text-sm flex items-center justify-center shadow-sm transition">
+                        <i data-lucide="search" class="w-5 h-5"></i>
+                    </button>
+                </div>
+
+                <!-- Camera & Flashlight Controls -->
+                <div class="flex gap-2">
+                    <button onclick="toggleCameraScanner()" id="camera-toggle-btn" class="flex-1 py-3 bg-emerald-600 hover:bg-emerald-500 active:scale-[0.99] text-white font-bold rounded-xl text-sm flex items-center justify-center gap-2 shadow-sm transition">
+                        <i data-lucide="scan-barcode" class="w-5 h-5"></i>
+                        <span id="camera-btn-label">Scan Barcode with Camera</span>
+                    </button>
+                    <button onclick="toggleTorch()" id="torch-btn" class="hidden px-3.5 bg-stone-800 hover:bg-stone-700 text-amber-300 rounded-xl flex items-center justify-center shadow-sm transition" title="Toggle Flashlight">
+                        <i data-lucide="flashlight" class="w-5 h-5"></i>
+                    </button>
+                </div>
+
+                <!-- Live Camera Viewport -->
+                <div id="camera-container" class="hidden space-y-2 pt-1">
+                    <div id="reader" class="w-full overflow-hidden rounded-xl border-2 border-stone-900 bg-black min-h-[220px]"></div>
+                    <p class="text-center text-xs text-stone-500">Align hangtag barcode inside the frame</p>
+                </div>
+
+                <!-- Quick Test Scan Chips (Real barcodes from your CSV with extra zeros) -->
+                <div class="pt-0.5">
+                    <p class="text-[11px] text-stone-400 font-medium mb-1.5">Tap to test leading-zero auto-fix:</p>
+                    <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-1">
+                        <button onclick="simulateScan('0005735')" class="shrink-0 text-xs bg-white hover:bg-stone-100 border border-stone-200 px-2.5 py-1.5 rounded-lg font-mono font-semibold text-stone-700 active:scale-95 transition">
+                            0005735 (Dress)
+                        </button>
+                        <button onclick="simulateScan('005313')" class="shrink-0 text-xs bg-white hover:bg-stone-100 border border-stone-200 px-2.5 py-1.5 rounded-lg font-mono font-semibold text-stone-700 active:scale-95 transition">
+                            005313 (Hijab)
+                        </button>
+                        <button onclick="simulateScan('06608')" class="shrink-0 text-xs bg-white hover:bg-stone-100 border border-stone-200 px-2.5 py-1.5 rounded-lg font-mono font-semibold text-stone-700 active:scale-95 transition">
+                            06608 (Sunglasses)
+                        </button>
+                        <button onclick="simulateScan('00730')" class="shrink-0 text-xs bg-white hover:bg-stone-100 border border-stone-200 px-2.5 py-1.5 rounded-lg font-mono font-semibold text-stone-700 active:scale-95 transition">
+                            00730 (Gift Box)
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Leading Zero Normalizer Banner -->
+            <div id="zero-strip-banner" class="hidden bg-emerald-50 border border-emerald-200 rounded-xl px-3.5 py-2.5 flex items-center justify-between text-xs">
+                <div class="flex items-center gap-2">
+                    <i data-lucide="wand-2" class="w-4 h-4 text-emerald-700 shrink-0"></i>
+                    <span class="text-emerald-950 font-medium">
+                        Scanned: <strong class="font-mono line-through text-emerald-500" id="raw-scan-val">0005735</strong>
+                        &rarr; Matched: <strong class="font-mono text-emerald-800 bg-white px-1.5 py-0.5 rounded border border-emerald-200" id="clean-scan-val">5735</strong>
+                    </span>
+                </div>
+                <span class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-700">Auto-Fixed</span>
+            </div>
+
+            <!-- Scan Result Output -->
+            <div id="result-container" class="space-y-3">
+                <div class="text-center py-10 px-4 bg-stone-50 rounded-2xl border border-dashed border-stone-300">
+                    <div class="w-12 h-12 rounded-full bg-stone-200 text-stone-600 flex items-center justify-center mx-auto mb-3">
+                        <i data-lucide="qr-code" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-bold text-stone-800 text-sm">Ready to Scan SOWEARS Stock</h3>
+                    <p class="text-xs text-stone-500 mt-1 max-w-xs mx-auto leading-relaxed">
+                        Scan any barcode tag with your camera or tap a test barcode above. Leading zeros are removed automatically and prices merge live with <strong>sowears.net</strong>.
+                    </p>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- ========================================== -->
+        <!-- TAB 2: ADMIN CSV UPLOAD & CLOUD SYNC       -->
+        <!-- ========================================== -->
+        <section id="view-admin" class="hidden p-4 space-y-4">
+
+            <!-- PIN Lock Screen -->
+            <div id="admin-lock-screen" class="bg-stone-50 border border-stone-200 rounded-2xl p-6 text-center space-y-4 mt-4">
+                <div class="w-14 h-14 bg-stone-900 text-emerald-400 rounded-2xl flex items-center justify-center mx-auto shadow-md">
+                    <i data-lucide="lock" class="w-7 h-7"></i>
+                </div>
+                <div>
+                    <h2 class="font-bold text-lg text-stone-900">Owner / Admin Access Only</h2>
+                    <p class="text-xs text-stone-500 mt-1">
+                        Staff have scan-only access. Enter your Admin PIN to upload On-Hand CSV files or configure multi-phone sync.
+                    </p>
+                </div>
+
+                <div class="max-w-[230px] mx-auto space-y-3">
+                    <input
+                        type="password"
+                        id="admin-pin-input"
+                        inputmode="numeric"
+                        maxlength="6"
+                        placeholder="Enter PIN (Default: 1234)"
+                        class="w-full text-center tracking-widest font-bold text-lg py-2.5 px-3 bg-white border-2 border-stone-300 focus:border-stone-900 rounded-xl outline-none"
+                        onkeydown="if(event.key === 'Enter') unlockAdmin()"
+                    >
+                    <button onclick="unlockAdmin()" class="w-full py-2.5 bg-stone-900 hover:bg-stone-800 text-white font-bold rounded-xl text-sm transition shadow">
+                        Unlock Admin Settings
+                    </button>
+                </div>
+                <p class="text-[11px] text-stone-400">Default PIN: <strong class="text-stone-600" id="pin-hint-label">1234</strong></p>
+            </div>
+
+            <!-- Unlocked Admin Panel -->
+            <div id="admin-dashboard" class="hidden space-y-4">
+                <div class="flex items-center justify-between bg-emerald-50 border border-emerald-200 px-3.5 py-2.5 rounded-xl">
+                    <div class="flex items-center gap-2 text-emerald-900 text-xs font-semibold">
+                        <i data-lucide="shield-check" class="w-4 h-4 text-emerald-600"></i>
+                        <span>Admin Mode Unlocked</span>
+                    </div>
+                    <button onclick="lockAdmin()" class="text-xs font-bold text-emerald-700 hover:underline">Lock Now</button>
+                </div>
+
+                <!-- 1. Upload On-Hand CSV & Auto-Push to MM-Alam/Inventory-scan- -->
+                <div class="bg-white border border-stone-200 rounded-2xl p-4 shadow-sm space-y-3">
+                    <div class="flex items-start justify-between">
+                        <div>
+                            <span class="text-[10px] font-bold uppercase tracking-wider bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded">Step 1: On-Hand Stock</span>
+                            <h3 class="font-bold text-base text-stone-900 mt-1">Upload "On Hand" CSV</h3>
+                        </div>
+                        <span id="db-count-badge" class="text-xs font-bold bg-stone-100 text-stone-700 px-2.5 py-1 rounded-lg">
+                            0 rows
+                        </span>
+                    </div>
+
+                    <p class="text-xs text-stone-500 leading-relaxed">
+                        Select your ERP On-Hand CSV (<code class="bg-stone-100 px-1 rounded">for now.csv</code>). Leading zeros in <code class="bg-stone-100 px-1 rounded">Barcode</code> are stripped automatically. If your GitHub Token is saved below, it updates <code class="bg-stone-100 px-1 rounded">stock.csv</code> directly in <strong>MM-Alam/Inventory-scan-</strong>!
+                    </p>
+
+                    <label for="csv-file-input" class="block border-2 border-dashed border-stone-300 hover:border-emerald-500 bg-stone-50 hover:bg-emerald-50/30 rounded-xl p-5 text-center cursor-pointer transition">
+                        <i data-lucide="file-spreadsheet" class="w-8 h-8 text-emerald-600 mx-auto mb-2"></i>
+                        <span class="block text-sm font-bold text-stone-800">Tap to Select On-Hand CSV</span>
+                        <span class="block text-xs text-stone-400 mt-0.5">Auto-cleans zeros & syncs to GitHub</span>
+                        <input type="file" id="csv-file-input" accept=".csv" class="hidden" onchange="handleCSVUpload(event)">
+                    </label>
+
+                    <div id="upload-status" class="hidden text-xs font-medium p-2.5 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-200"></div>
+
+                    <!-- Option B: Download Clean stock.csv for Manual GitHub Upload -->
+                    <button onclick="downloadCleanInventoryCSV()" class="w-full py-2 bg-stone-100 hover:bg-stone-200 text-stone-800 text-xs font-bold rounded-xl transition flex items-center justify-center gap-1.5">
+                        <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                        <span>Download Clean stock.csv (Manual GitHub Upload)</span>
+                    </button>
+                </div>
+
+                <!-- 2. Direct 1-Click GitHub Repo Sync (MM-Alam/Inventory-scan-) -->
+                <div class="bg-white border border-stone-200 rounded-2xl p-4 shadow-sm space-y-3">
+                    <div class="flex items-start justify-between">
+                        <div>
+                            <span class="text-[10px] font-bold uppercase tracking-wider bg-stone-900 text-white px-2 py-0.5 rounded">Step 2: 1-Click GitHub Push</span>
+                            <h3 class="font-bold text-base text-stone-900 mt-1">MM-Alam/Inventory-scan- Sync</h3>
+                        </div>
+                        <span id="github-status-badge" class="text-[10px] font-bold bg-stone-100 text-stone-600 px-2 py-1 rounded-lg">
+                            Repo Ready
+                        </span>
+                    </div>
+                    <p class="text-xs text-stone-500 leading-relaxed">
+                        Save your GitHub Personal Access Token once on your phone. Whenever you select a CSV above, it will automatically replace <code class="bg-stone-100 px-1 rounded">stock.csv</code> in your repo so all staff phones update within 60 seconds!
+                    </p>
+                    <div class="space-y-2">
+                        <input
+                            type="password"
+                            id="github-token-input"
+                            placeholder="ghp_xxxxxxxxxxxxxxxxxxxx (GitHub Token)"
+                            class="w-full text-xs px-3 py-2.5 bg-stone-50 border border-stone-300 rounded-xl font-mono outline-none focus:border-stone-900"
+                        >
+                        <div class="flex gap-2">
+                            <button onclick="saveGithubToken()" class="flex-1 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold py-2.5 rounded-xl shadow-sm transition">
+                                Save Token & Push Now
+                            </button>
+                            <button onclick="pullFromGitHubRepo(true)" class="bg-stone-800 hover:bg-stone-700 text-white text-xs font-bold px-3.5 py-2.5 rounded-xl shadow-sm transition">
+                                Pull Repo CSV
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3. Live Website Price Feed (sowears.net Shopify Integration) -->
+                <div class="bg-white border border-stone-200 rounded-2xl p-4 shadow-sm space-y-3">
+                    <div class="flex items-start justify-between">
+                        <div>
+                            <span class="text-[10px] font-bold uppercase tracking-wider bg-amber-100 text-amber-800 px-2 py-0.5 rounded">Step 3: Live Web Feed</span>
+                            <h3 class="font-bold text-base text-stone-900 mt-1">sowears.net Shopify Sync</h3>
+                        </div>
+                        <span id="shopify-count-badge" class="text-xs font-bold bg-emerald-50 text-emerald-700 px-2.5 py-1 rounded-lg border border-emerald-200">
+                            0 web items
+                        </span>
+                    </div>
+
+                    <p class="text-xs text-stone-500 leading-relaxed">
+                        Automatically pulls live product prices, sale compare-at prices, and product photos from <code class="bg-stone-100 px-1 rounded">sowears.net/products.json</code>.
+                    </p>
+
+                    <div class="space-y-2">
+                        <label class="block text-[11px] font-bold text-stone-600">Optional CORS Proxy (Only if mobile network blocks direct fetch)</label>
+                        <input
+                            type="url"
+                            id="cors-proxy-input"
+                            placeholder="https://corsproxy.io/?"
+                            class="w-full text-xs px-3 py-2 bg-stone-50 border border-stone-300 rounded-xl font-mono outline-none focus:border-stone-900"
+                        >
+                        <button onclick="fetchLiveShopifyCatalog(true)" class="w-full py-2.5 bg-stone-900 hover:bg-stone-800 text-white text-xs font-bold rounded-xl shadow-sm transition flex items-center justify-center gap-2">
+                            <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+                            <span>Refresh sowears.net Live Catalog Now</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 4. Security PIN & Reset -->
+                <div class="bg-white border border-stone-200 rounded-2xl p-4 shadow-sm space-y-3">
+                    <h4 class="text-xs font-bold text-stone-800">Change Admin PIN</h4>
+                    <div class="flex gap-2">
+                        <input
+                            type="text"
+                            id="new-pin-input"
+                            inputmode="numeric"
+                            maxlength="6"
+                            placeholder="New 4-6 digit PIN"
+                            class="flex-1 text-xs px-3 py-2 bg-stone-50 border border-stone-300 rounded-xl font-bold outline-none"
+                        >
+                        <button onclick="updateAdminPin()" class="bg-stone-800 text-white text-xs font-bold px-3.5 py-2 rounded-xl">
+                            Update PIN
+                        </button>
+                    </div>
+
+                    <div class="pt-2 border-t border-stone-100 flex items-center justify-between">
+                        <span class="text-[11px] text-stone-400">Reload from GitHub repo CSV</span>
+                        <button onclick="resetToDefaultData()" class="text-xs font-bold text-rose-600 bg-rose-50 hover:bg-rose-100 px-3 py-1.5 rounded-lg transition">
+                            Reload Repo Data
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- TAB 3: GITHUB SETUP GUIDE (MM-Alam)        -->
+        <!-- ========================================== -->
+        <section id="view-guide" class="hidden p-4 space-y-4">
+            <div class="bg-stone-900 text-white rounded-2xl p-4 space-y-1.5">
+                <span class="text-[10px] font-bold uppercase tracking-wider bg-emerald-500 text-stone-950 px-2 py-0.5 rounded">MM-Alam GitHub Setup</span>
+                <h2 class="font-bold text-lg">How Your GitHub Link Works for All Phones</h2>
+                <p class="text-xs text-stone-300 leading-relaxed">
+                    Your repo <strong>github.com/MM-Alam/Inventory-scan-</strong> acts as both your mobile app AND your free cloud database!
+                </p>
+            </div>
+
+            <div class="space-y-3">
+                <!-- Step 1 -->
+                <div class="bg-white border border-stone-200 rounded-2xl p-4 shadow-sm space-y-1.5">
+                    <div class="flex items-center gap-2">
+                        <span class="w-6 h-6 rounded-full bg-stone-900 text-white text-xs font-bold flex items-center justify-center">1</span>
+                        <h3 class="font-bold text-sm text-stone-900">Turn On GitHub Pages (1 Time Only)</h3>
+                    </div>
+                    <p class="text-xs text-stone-600 leading-relaxed pl-8">
+                        Save this file as <code class="bg-stone-100 px-1 rounded">index.html</code> inside <strong>MM-Alam/Inventory-scan-</strong>. Then open <strong>Settings &rarr; Pages &rarr; Branch: main &rarr; Save</strong>. Your live app link becomes:<br>
+                        <strong class="text-emerald-700 break-all">https://mm-alam.github.io/Inventory-scan-/</strong>
+                    </p>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="bg-white border border-stone-200 rounded-2xl p-4 shadow-sm space-y-1.5">
+                    <div class="flex items-center gap-2">
+                        <span class="w-6 h-6 rounded-full bg-stone-900 text-white text-xs font-bold flex items-center justify-center">2</span>
+                        <h3 class="font-bold text-sm text-stone-900">Staff Phones: Zero Setup Needed!</h3>
+                    </div>
+                    <ul class="text-xs text-stone-600 leading-relaxed pl-8 list-disc space-y-1">
+                        <li>Send <strong>https://mm-alam.github.io/Inventory-scan-/</strong> to staff on WhatsApp.</li>
+                        <li><strong>iPhone:</strong> Open in Safari &rarr; <strong>Share</strong> &rarr; <strong>Add to Home Screen</strong>.</li>
+                        <li><strong>Android:</strong> Open in Chrome &rarr; <strong>⋮ Menu</strong> &rarr; <strong>Install App</strong>.</li>
+                        <li>Every time staff open the app, it automatically loads <code class="bg-stone-100 px-1 rounded">inventory.csv</code> (or <code class="bg-stone-100 px-1 rounded">for now.csv</code>) from your GitHub repo!</li>
+                    </ul>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="bg-white border border-stone-200 rounded-2xl p-4 shadow-sm space-y-1.5">
+                    <div class="flex items-center gap-2">
+                        <span class="w-6 h-6 rounded-full bg-stone-900 text-white text-xs font-bold flex items-center justify-center">3</span>
+                        <h3 class="font-bold text-sm text-stone-900">How You Update Stock Daily (2 Ways)</h3>
+                    </div>
+                    <ul class="text-xs text-stone-600 leading-relaxed pl-8 list-disc space-y-1">
+                        <li><strong>Fastest (1-Click from Phone):</strong> Create a GitHub Token (<strong>github.com/settings/tokens</strong> &rarr; Fine-grained or Classic with <code>repo</code> access), paste it once in the <strong>Admin</strong> tab, and upload your new On-Hand CSV. It auto-pushes <code class="bg-stone-100 px-1 rounded">inventory.csv</code> to GitHub!</li>
+                        <li><strong>Without Token:</strong> Upload your new CSV directly to <strong>github.com/MM-Alam/Inventory-scan-</strong> named <code class="bg-stone-100 px-1 rounded">inventory.csv</code> (or replace <code class="bg-stone-100 px-1 rounded">for now.csv</code>).</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Bottom Mobile Navigation Bar -->
+    <nav class="fixed bottom-0 w-full max-w-md bg-white border-t border-stone-200 px-2 py-2 flex items-center justify-around z-30 shadow-[0_-4px_12px_rgba(0,0,0,0.04)]">
+        <button onclick="switchTab('scanner')" id="nav-scanner" class="flex-1 flex flex-col items-center gap-1 py-1.5 rounded-xl text-stone-900 font-bold bg-stone-100 transition">
+            <i data-lucide="scan-line" class="w-5 h-5 text-emerald-600"></i>
+            <span class="text-[11px]">Scanner</span>
+        </button>
+        <button onclick="switchTab('admin')" id="nav-admin" class="flex-1 flex flex-col items-center gap-1 py-1.5 rounded-xl text-stone-500 font-medium hover:text-stone-900 transition">
+            <i data-lucide="lock" class="w-5 h-5"></i>
+            <span class="text-[11px]">Admin</span>
+        </button>
+        <button onclick="switchTab('guide')" id="nav-guide" class="flex-1 flex flex-col items-center gap-1 py-1.5 rounded-xl text-stone-500 font-medium hover:text-stone-900 transition">
+            <i data-lucide="book-open" class="w-5 h-5"></i>
+            <span class="text-[11px]">Setup Guide</span>
+        </button>
+    </nav>
+
+    <script>
+        // =========================================================================
+        // 1. DEFAULT FALLBACK DATA & INDEXEDDB OFFLINE STORAGE
+        // =========================================================================
+        const DB_NAME = 'SowearsInventoryDB';
+        const DB_VERSION = 1;
+        const STORE_NAME = 'app_store';
+
+        const DEFAULT_INVENTORY = [
+            { Barcode: '5735', AlternateBarcode: '', DesignNo: 'DRS-MTPDEU-00322', ItemName: 'Mulberry Maroon Dress And Embellished Upper', ColorName: 'Maroon', Sizes: 'S', Brand: 'SOWEARS', Location: 'MM ALAM', City: 'LAHORE', AvailableforSales: 1, BalanceStock: 1, Hold: 0, Intransit: 0, RetailPrice: 14950 },
+            { Barcode: '5313', AlternateBarcode: '', DesignNo: 'ACS-0900-111', ItemName: 'Essential Chiffon Hijab / Stole - Beige', ColorName: 'Beige', Sizes: 'Default', Brand: 'SOWEARS', Location: 'MM ALAM', City: 'LAHORE', AvailableforSales: 4, BalanceStock: 4, Hold: 0, Intransit: 0, RetailPrice: 1450 },
+            { Barcode: '6608', AlternateBarcode: '', DesignNo: 'ACS-ES-00322', ItemName: 'Embrace sunglasses', ColorName: 'Black', Sizes: 'Default', Brand: 'SOWEARS', Location: 'MM ALAM', City: 'LAHORE', AvailableforSales: 3, BalanceStock: 3, Hold: 0, Intransit: 0, RetailPrice: 3950 },
+            { Barcode: '730', AlternateBarcode: '', DesignNo: 'PKG-GBP-0349', ItemName: 'Gift Box Packaging', ColorName: 'Default', Sizes: 'Default', Brand: 'SOWEARS', Location: 'MM ALAM', City: 'LAHORE', AvailableforSales: 3, BalanceStock: 3, Hold: 0, Intransit: 0, RetailPrice: 390 }
+        ];
+
+        function openDB() {
+            return new Promise((resolve, reject) => {
+                const req = indexedDB.open(DB_NAME, DB_VERSION);
+                req.onupgradeneeded = (e) => {
+                    const db = e.target.result;
+                    if (!db.objectStoreNames.contains(STORE_NAME)) {
+                        db.createObjectStore(STORE_NAME);
+                    }
+                };
+                req.onsuccess = () => resolve(req.result);
+                req.onerror = () => reject(req.error);
+            });
+        }
+
+        async function saveToIndexedDB(key, value) {
+            try {
+                const db = await openDB();
+                return new Promise((resolve, reject) => {
+                    const tx = db.transaction(STORE_NAME, 'readwrite');
+                    tx.objectStore(STORE_NAME).put(value, key);
+                    tx.oncomplete = () => resolve();
+                    tx.onerror = () => reject(tx.error);
+                });
+            } catch (e) {
+                localStorage.setItem(key, JSON.stringify(value));
+            }
+        }
+
+        async function loadFromIndexedDB(key) {
+            try {
+                const db = await openDB();
+                return new Promise((resolve, reject) => {
+                    const tx = db.transaction(STORE_NAME, 'readonly');
+                    const req = tx.objectStore(STORE_NAME).get(key);
+                    req.onsuccess = () => resolve(req.result);
+                    req.onerror = () => reject(req.error);
+                });
+            } catch (e) {
+                const raw = localStorage.getItem(key);
+                return raw ? JSON.parse(raw) : null;
+            }
+        }
+
+        // =========================================================================
+        // 2. APP STATE & GITHUB REPO CONFIGURATION (MM-Alam/Inventory-scan-)
+        // =========================================================================
+        const GITHUB_OWNER = 'MM-Alam';
+        const GITHUB_REPO = 'Inventory-scan-';
+        const GITHUB_BRANCH = 'main';
+        const GITHUB_INVENTORY_PATH = 'stock.csv';
+
+        let inventoryData = [];
+        let shopifyCatalog = []; // Live products fetched from sowears.net/products.json
+        let isAdminUnlocked = false;
+        let html5QrCode = null;
+        let isCameraRunning = false;
+        let isTorchOn = false;
+
+        window.addEventListener('DOMContentLoaded', async () => {
+            lucide.createIcons();
+
+            // Load saved settings
+            const savedToken = localStorage.getItem('sowears_github_token') || '';
+            document.getElementById('github-token-input').value = savedToken;
+            if (savedToken) {
+                document.getElementById('github-status-badge').textContent = 'Token Saved';
+                document.getElementById('github-status-badge').className = 'text-[10px] font-bold bg-emerald-100 text-emerald-800 px-2 py-1 rounded-lg';
+            }
+
+            const savedProxy = localStorage.getItem('sowears_cors_proxy') || '';
+            document.getElementById('cors-proxy-input').value = savedProxy;
+
+            // 1. Load cached IndexedDB inventory first for instant zero-latency offline startup
+            const cachedInv = await loadFromIndexedDB('inventory');
+            if (cachedInv && cachedInv.length > 0) {
+                inventoryData = cachedInv;
+            } else {
+                inventoryData = [...DEFAULT_INVENTORY];
+            }
+            updateBadges();
+
+            // 2. Load cached Shopify catalog if available
+            const cachedWeb = await loadFromIndexedDB('shopify_catalog');
+            if (cachedWeb && cachedWeb.length > 0) {
+                shopifyCatalog = cachedWeb;
+                updateBadges();
+            }
+
+            // 3. Automatically sync latest CSV from GitHub Repo + live prices from sowears.net
+            await syncAllData(false);
+        });
+
+        async function syncAllData(showFeedback = false) {
+            const syncIcon = document.getElementById('sync-icon');
+            const syncText = document.getElementById('sync-text');
+            syncIcon.classList.add('animate-spin');
+            syncText.textContent = "Syncing...";
+
+            const repoOk = await pullFromGitHubRepo(false);
+            await fetchLiveShopifyCatalog(false);
+
+            syncIcon.classList.remove('animate-spin');
+            syncText.textContent = `Live (${inventoryData.length})`;
+            document.getElementById('header-subtitle').textContent =
+                `Stock: ${inventoryData.length.toLocaleString()} | Web: ${shopifyCatalog.length}`;
+
+            if (showFeedback) {
+                showToast(
+                    repoOk
+                        ? `Synced ${inventoryData.length.toLocaleString()} stock rows from GitHub & ${shopifyCatalog.length} web prices!`
+                        : `Refreshed ${shopifyCatalog.length} live prices from sowears.net!`
+                );
+            }
+        }
+
+        function updateBadges() {
+            const dbBadge = document.getElementById('db-count-badge');
+            if (dbBadge) dbBadge.textContent = `${inventoryData.length.toLocaleString()} rows`;
+
+            const webBadge = document.getElementById('shopify-count-badge');
+            if (webBadge) webBadge.textContent = `${shopifyCatalog.length} web products`;
+        }
+
+        // =========================================================================
+        // 3. AUTOMATIC GITHUB REPOSITORY CSV LOADER (For All Staff Phones)
+        // =========================================================================
+        function parseRawCSVRows(csvText) {
+            const parsed = Papa.parse(csvText, {
+                header: true,
+                skipEmptyLines: true
+            });
+            if (!parsed.data || parsed.data.length === 0) return [];
+
+            return parsed.data
+                .filter(r => r.Barcode || r.ItemName)
+                .map(r => ({
+                    Barcode: cleanBarcode(String(r.Barcode || '').trim()),
+                    AlternateBarcode: cleanBarcode(String(r.AlternateBarcode || '').trim()),
+                    DesignNo: String(r.DesignNo || '').trim(),
+                    ItemName: String(r.ItemName || '').trim(),
+                    ColorName: String(r.ColorName || '').trim(),
+                    Sizes: String(r.Sizes || '').trim(),
+                    Brand: String(r.Brand || 'SOWEARS').trim(),
+                    Location: String(r.Location || 'MM ALAM').trim(),
+                    City: String(r.City || '').trim(),
+                    AvailableforSales: parseFloat(r.AvailableforSales ?? r.BalanceStock ?? 0) || 0,
+                    BalanceStock: parseFloat(r.BalanceStock ?? r.AvailableforSales ?? 0) || 0,
+                    Hold: parseFloat(r.Hold ?? 0) || 0,
+                    Intransit: parseFloat(r.Intransit ?? 0) || 0,
+                    RetailPrice: parseFloat(String(r.RetailPrice || '0').replace(/,/g, '')) || 0
+                }));
+        }
+
+        async function pullFromGitHubRepo(showFeedback = false) {
+            const cacheBuster = `?t=${Date.now()}`;
+            // Matches your exact existing file name (stock.csv) in MM-Alam/Inventory-scan-
+            const candidateUrls = [
+                `./stock.csv${cacheBuster}`,
+                `./inventory.csv${cacheBuster}`,
+                `https://raw.githubusercontent.com/${GITHUB_OWNER}/${GITHUB_REPO}/${GITHUB_BRANCH}/stock.csv${cacheBuster}`,
+                `https://raw.githubusercontent.com/${GITHUB_OWNER}/${GITHUB_REPO}/${GITHUB_BRANCH}/inventory.csv${cacheBuster}`
+            ];
+
+            for (const url of candidateUrls) {
+                try {
+                    const res = await fetch(url, { cache: 'no-store' });
+                    if (!res.ok) continue;
+                    const text = await res.text();
+                    // Ensure it is a valid CSV (has Barcode or ItemName header) and not an HTML 404 page
+                    if (!text || text.trim().startsWith('<') || (!text.includes('Barcode') && !text.includes('ItemName'))) {
+                        continue;
+                    }
+                    const rows = parseRawCSVRows(text);
+                    if (rows.length > 0) {
+                        inventoryData = rows;
+                        await saveToIndexedDB('inventory', inventoryData);
+                        updateBadges();
+                        if (showFeedback) {
+                            showToast(`Loaded ${rows.length.toLocaleString()} rows from GitHub repo!`);
+                        }
+                        return true;
+                    }
+                } catch (e) {
+                    // Try next candidate URL
+                }
+            }
+
+            if (showFeedback) {
+                showToast("Could not reach GitHub repo CSV. Using offline cached stock.");
+            }
+            return false;
+        }
+
+        // =========================================================================
+        // 4. REAL-TIME SHOPIFY LIVE PRICE FETCH (sowears.net/products.json)
+        // =========================================================================
+        async function fetchLiveShopifyCatalog(showFeedback = false) {
+            const syncIcon = document.getElementById('sync-icon');
+            const syncText = document.getElementById('sync-text');
+            const proxyPrefix = (document.getElementById('cors-proxy-input')?.value || localStorage.getItem('sowears_cors_proxy') || '').trim();
+
+            if (proxyPrefix) {
+                localStorage.setItem('sowears_cors_proxy', proxyPrefix);
+            }
+
+            syncIcon.classList.add('animate-spin');
+            syncText.textContent = "Syncing Web...";
+
+            const collectedProducts = [];
+
+            try {
+                // Fetch pages 1..5 of sowears.net Shopify catalog (up to 1,250 products)
+                for (let page = 1; page <= 5; page++) {
+                    const targetUrl = `https://sowears.net/products.json?limit=250&page=${page}`;
+                    const fetchUrl = proxyPrefix ? `${proxyPrefix}${encodeURIComponent(targetUrl)}` : targetUrl;
+
+                    const response = await fetch(fetchUrl);
+                    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+
+                    const data = await response.json();
+                    if (!data.products || data.products.length === 0) break;
+
+                    data.products.forEach(p => {
+                        const firstVariant = (p.variants && p.variants[0]) || {};
+                        const price = parseFloat(firstVariant.price) || 0;
+                        const compareAt = parseFloat(firstVariant.compare_at_price) || 0;
+                        const image = (p.images && p.images[0] && p.images[0].src) ? p.images[0].src : '';
+
+                        collectedProducts.push({
+                            id: p.id,
+                            title: p.title || '',
+                            normalizedTitle: normalizeText(p.title || ''),
+                            handle: p.handle || '',
+                            price: price,
+                            compareAtPrice: compareAt,
+                            image: image,
+                            variants: (p.variants || []).map(v => ({
+                                title: v.title || '',
+                                sku: String(v.sku || '').trim(),
+                                price: parseFloat(v.price) || price,
+                                compareAtPrice: parseFloat(v.compare_at_price) || compareAt
+                            }))
+                        });
+                    });
+
+                    if (data.products.length < 250) break;
+                }
+
+                if (collectedProducts.length > 0) {
+                    shopifyCatalog = collectedProducts;
+                    await saveToIndexedDB('shopify_catalog', shopifyCatalog);
+                    updateBadges();
+
+                    syncIcon.classList.remove('animate-spin');
+                    syncText.textContent = `Web: ${shopifyCatalog.length}`;
+                    document.getElementById('header-subtitle').textContent = `sowears.net Live (${shopifyCatalog.length} items)`;
+
+                    if (showFeedback) {
+                        showToast(`Synced ${shopifyCatalog.length} live products from sowears.net!`);
+                    }
+
+                    // Refresh active search card if open
+                    const currentInput = document.getElementById('barcode-input').value.trim();
+                    if (currentInput) handleManualLookup();
+                } else {
+                    throw new Error("Empty catalog");
+                }
+            } catch (err) {
+                syncIcon.classList.remove('animate-spin');
+                syncText.textContent = shopifyCatalog.length > 0 ? `Web: ${shopifyCatalog.length} (Cached)` : "Web Offline";
+                if (showFeedback) {
+                    showToast("Direct fetch blocked or offline. Add a CORS proxy in Admin if needed.");
+                }
+            }
+        }
+
+        function normalizeText(str) {
+            return String(str || '')
+                .toLowerCase()
+                .replace(/[^a-z0-9\s]/g, ' ')
+                .replace(/\s+/g, ' ')
+                .trim();
+        }
+
+        /**
+         * Matches a CSV product row against the live sowears.net Shopify catalog
+         * using ItemName (exact or fuzzy) and DesignNo / SKU fallback.
+         */
+        function findWebsiteMatch(csvProduct) {
+            if (!shopifyCatalog || shopifyCatalog.length === 0) return null;
+
+            const normItemName = normalizeText(csvProduct.ItemName);
+            const normDesign = normalizeText(csvProduct.DesignNo);
+
+            // 1. Exact normalized title match
+            let match = shopifyCatalog.find(p => p.normalizedTitle === normItemName);
+
+            // 2. Partial / fuzzy title containment match
+            if (!match && normItemName.length >= 4) {
+                match = shopifyCatalog.find(p =>
+                    p.normalizedTitle.includes(normItemName) || normItemName.includes(p.normalizedTitle)
+                );
+            }
+
+            // 3. SKU / DesignNo match inside Shopify variants
+            if (!match && normDesign.length >= 4) {
+                match = shopifyCatalog.find(p =>
+                    p.variants.some(v => normalizeText(v.sku).includes(normDesign))
+                );
+            }
+
+            if (!match) return null;
+
+            // Check if a specific size/color variant has its own price
+            const normSize = normalizeText(csvProduct.Sizes);
+            const normColor = normalizeText(csvProduct.ColorName);
+            const variantMatch = match.variants.find(v => {
+                const vNorm = normalizeText(v.title);
+                return (normSize && vNorm.includes(normSize)) || (normColor && vNorm.includes(normColor));
+            });
+
+            return {
+                title: match.title,
+                price: variantMatch ? variantMatch.price : match.price,
+                compareAtPrice: variantMatch ? variantMatch.compareAtPrice : match.compareAtPrice,
+                image: match.image,
+                url: `https://sowears.net/products/${match.handle}`
+            };
+        }
+
+        // =========================================================================
+        // 5. BARCODE LEADING-ZERO STRIPPER & SEARCH ENGINE
+        // =========================================================================
+        function cleanBarcode(rawCode) {
+            if (!rawCode) return "";
+            const trimmed = String(rawCode).trim();
+            // Strips ALL leading zeros (e.g., "0005735" -> "5735", "00730" -> "730")
+            return trimmed.replace(/^0+(?=\d)/, '');
+        }
+
+        function simulateScan(rawBarcode) {
+            const input = document.getElementById('barcode-input');
+            input.value = rawBarcode;
+            handleManualLookup();
+        }
+
+        function handleManualLookup() {
+            const inputEl = document.getElementById('barcode-input');
+            const rawInput = inputEl.value.trim();
+            const clearBtn = document.getElementById('clear-btn');
+
+            if (!rawInput) {
+                showToast("Please scan a barcode or type an Item Name / DesignNo.");
+                return;
+            }
+
+            clearBtn.classList.remove('hidden');
+
+            const cleaned = cleanBarcode(rawInput);
+            const zeroBanner = document.getElementById('zero-strip-banner');
+
+            if (rawInput !== cleaned && /^\d+$/.test(rawInput)) {
+                document.getElementById('raw-scan-val').textContent = rawInput;
+                document.getElementById('clean-scan-val').textContent = cleaned;
+                zeroBanner.classList.remove('hidden');
+            } else {
+                zeroBanner.classList.add('hidden');
+            }
+
+            performSearch(cleaned);
+        }
+
+        function clearSearch() {
+            document.getElementById('barcode-input').value = '';
+            document.getElementById('clear-btn').classList.add('hidden');
+            document.getElementById('zero-strip-banner').classList.add('hidden');
+            document.getElementById('result-container').innerHTML = `
+                <div class="text-center py-10 px-4 bg-stone-50 rounded-2xl border border-dashed border-stone-300">
+                    <div class="w-12 h-12 rounded-full bg-stone-200 text-stone-600 flex items-center justify-center mx-auto mb-3">
+                        <i data-lucide="qr-code" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-bold text-stone-800 text-sm">Ready to Scan SOWEARS Stock</h3>
+                    <p class="text-xs text-stone-500 mt-1 max-w-xs mx-auto leading-relaxed">
+                        Scan any barcode tag with your camera or tap a test barcode above.
+                    </p>
+                </div>
+            `;
+            lucide.createIcons();
+        }
+
+        function performSearch(cleanedQuery) {
+            const qLower = cleanedQuery.toLowerCase();
+
+            // 1. Exact normalized Barcode or AlternateBarcode match
+            let matches = inventoryData.filter(item =>
+                cleanBarcode(item.Barcode).toLowerCase() === qLower ||
+                (item.AlternateBarcode && cleanBarcode(item.AlternateBarcode).toLowerCase() === qLower)
+            );
+
+            // 2. Fallback: Search by DesignNo or ItemName
+            if (matches.length === 0) {
+                matches = inventoryData.filter(item =>
+                    (item.DesignNo && item.DesignNo.toLowerCase().includes(qLower)) ||
+                    (item.ItemName && item.ItemName.toLowerCase().includes(qLower))
+                );
+            }
+
+            renderScanResults(matches, cleanedQuery);
+        }
+
+        function renderScanResults(matches, cleanedQuery) {
+            const container = document.getElementById('result-container');
+
+            if (matches.length === 0) {
+                container.innerHTML = `
+                    <div class="bg-rose-50 border border-rose-200 rounded-2xl p-5 text-center space-y-2">
+                        <div class="w-11 h-11 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center mx-auto">
+                            <i data-lucide="alert-circle" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="font-bold text-rose-950 text-sm">Item Not Found in On-Hand Stock</h3>
+                        <p class="text-xs text-rose-700">
+                            No record matched <strong class="font-mono">${cleanedQuery}</strong>. Ensure the latest On-Hand CSV is uploaded in Admin.
+                        </p>
+                    </div>
+                `;
+                lucide.createIcons();
+                return;
+            }
+
+            // Group matched rows by Barcode + Color + Size
+            const groupedMap = new Map();
+            matches.forEach(row => {
+                const normCode = cleanBarcode(row.Barcode);
+                const key = `${normCode}_${row.ItemName}_${row.ColorName}_${row.Sizes}`;
+                if (!groupedMap.has(key)) {
+                    groupedMap.set(key, {
+                        Barcode: normCode,
+                        DesignNo: row.DesignNo || 'N/A',
+                        ItemName: row.ItemName || 'Unnamed Product',
+                        ColorName: row.ColorName || 'Standard',
+                        Sizes: row.Sizes || 'Free',
+                        Brand: row.Brand || 'SOWEARS',
+                        RetailPrice: Number(row.RetailPrice) || 0,
+                        branches: []
+                    });
+                }
+                groupedMap.get(key).branches.push({
+                    Location: row.Location || 'Main Store',
+                    City: row.City || '',
+                    Available: Number(row.AvailableforSales ?? row.BalanceStock ?? 0),
+                    Balance: Number(row.BalanceStock ?? 0),
+                    Hold: Number(row.Hold ?? 0),
+                    Intransit: Number(row.Intransit ?? 0)
+                });
+            });
+
+            let html = '';
+
+            groupedMap.forEach(product => {
+                // Find live sowears.net price & product image
+                const webMatch = findWebsiteMatch(product);
+                const liveWebPrice = webMatch ? webMatch.price : product.RetailPrice;
+                const compareAtPrice = webMatch ? webMatch.compareAtPrice : 0;
+                const productImage = webMatch && webMatch.image ? webMatch.image : '';
+
+                const priceDiffers = webMatch && liveWebPrice !== product.RetailPrice;
+                const isOnSale = webMatch && (liveWebPrice < product.RetailPrice || (compareAtPrice > liveWebPrice));
+
+                const totalAvailable = product.branches.reduce((sum, b) => sum + b.Available, 0);
+
+                // Find sibling sizes/colors for the same DesignNo in the CSV
+                const siblingVariants = product.DesignNo !== 'N/A'
+                    ? inventoryData.filter(r => r.DesignNo === product.DesignNo && cleanBarcode(r.Barcode) !== product.Barcode)
+                    : [];
+
+                // Deduplicate sibling variants by Barcode
+                const uniqueSiblings = [];
+                const seenSiblings = new Set();
+                siblingVariants.forEach(s => {
+                    const sc = cleanBarcode(s.Barcode);
+                    if (!seenSiblings.has(sc)) {
+                        seenSiblings.add(sc);
+                        uniqueSiblings.push({
+                            Barcode: sc,
+                            ColorName: s.ColorName,
+                            Sizes: s.Sizes,
+                            Available: Number(s.AvailableforSales ?? 0)
+                        });
+                    }
+                });
+
+                // Stock badge color logic
+                let stockBadgeClass = 'bg-rose-100 text-rose-800 border-rose-200';
+                let stockLabel = 'Out of Stock';
+                if (totalAvailable > 3) {
+                    stockBadgeClass = 'bg-emerald-100 text-emerald-800 border-emerald-200';
+                    stockLabel = `${totalAvailable} Available`;
+                } else if (totalAvailable > 0) {
+                    stockBadgeClass = 'bg-amber-100 text-amber-800 border-amber-200';
+                    stockLabel = `Low Stock: ${totalAvailable}`;
+                }
+
+                html += `
+                    <div class="bg-white border border-stone-200 rounded-2xl shadow-sm overflow-hidden">
+                        <!-- Product Header + Optional Live Shopify Image -->
+                        <div class="p-4 border-b border-stone-100 flex gap-3.5">
+                            ${productImage ? `
+                                <img
+                                    src="${productImage}"
+                                    alt="${product.ItemName}"
+                                    onerror="this.style.display='none'"
+                                    class="w-20 h-24 object-cover rounded-xl border border-stone-200 shrink-0 bg-stone-100"
+                                >
+                            ` : `
+                                <div class="w-16 h-20 rounded-xl bg-stone-100 border border-stone-200 flex flex-col items-center justify-center text-stone-400 shrink-0">
+                                    <i data-lucide="shirt" class="w-6 h-6"></i>
+                                    <span class="text-[9px] font-bold mt-1">SOWEARS</span>
+                                </div>
+                            `}
+
+                            <div class="flex-1 min-w-0 space-y-1.5">
+                                <div class="flex items-center justify-between gap-1.5">
+                                    <span class="text-[11px] font-mono font-bold bg-stone-900 text-white px-2 py-0.5 rounded">
+                                        #${product.Barcode}
+                                    </span>
+                                    <span class="text-[11px] font-semibold text-stone-500 truncate">
+                                        ${product.DesignNo}
+                                    </span>
+                                </div>
+
+                                <h2 class="font-extrabold text-sm text-stone-900 leading-snug">
+                                    ${product.ItemName}
+                                </h2>
+
+                                <div class="flex flex-wrap items-center gap-1.5 pt-0.5">
+                                    <span class="text-[11px] font-semibold bg-stone-100 text-stone-800 px-2 py-0.5 rounded-md">
+                                        ${product.ColorName}
+                                    </span>
+                                    <span class="text-[11px] font-semibold bg-stone-100 text-stone-800 px-2 py-0.5 rounded-md">
+                                        Size: ${product.Sizes}
+                                    </span>
+                                    <span class="text-[11px] font-bold border ${stockBadgeClass} px-2 py-0.5 rounded-md">
+                                        ${stockLabel}
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Merged Price Comparison: CSV Tag Price vs Live sowears.net Price -->
+                        <div class="p-3.5 bg-stone-50 border-b border-stone-100 space-y-2">
+                            <div class="flex items-center justify-between">
+                                <span class="text-[10px] font-bold uppercase tracking-wider text-stone-500">
+                                    Price Comparison (Tag vs sowears.net)
+                                </span>
+                                ${isOnSale ? `
+                                    <span class="text-[10px] font-extrabold bg-amber-500 text-stone-950 px-2 py-0.5 rounded-full uppercase">
+                                        On Website Sale
+                                    </span>
+                                ` : priceDiffers ? `
+                                    <span class="text-[10px] font-extrabold bg-indigo-600 text-white px-2 py-0.5 rounded-full uppercase">
+                                        Price Changed
+                                    </span>
+                                ` : webMatch ? `
+                                    <span class="text-[10px] font-bold bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full">
+                                        Price Matches
+                                    </span>
+                                ` : `
+                                    <span class="text-[10px] font-medium text-stone-400">
+                                        Tag Price Only
+                                    </span>
+                                `}
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-2.5">
+                                <!-- CSV On-Hand Tag Price -->
+                                <div class="bg-white p-2.5 rounded-xl border border-stone-200">
+                                    <span class="block text-[10px] font-bold uppercase tracking-wider text-stone-400">
+                                        Tag Price (CSV)
+                                    </span>
+                                    <span class="block text-base font-bold mt-0.5 ${priceDiffers && liveWebPrice < product.RetailPrice ? 'line-through text-stone-400' : 'text-stone-800'}">
+                                        Rs. ${product.RetailPrice.toLocaleString()}
+                                    </span>
+                                </div>
+
+                                <!-- Live Website Price -->
+                                <div class="p-2.5 rounded-xl border ${priceDiffers ? 'bg-amber-50 border-amber-300' : 'bg-white border-stone-200'}">
+                                    <span class="block text-[10px] font-bold uppercase tracking-wider ${priceDiffers ? 'text-amber-800' : 'text-emerald-700'}">
+                                        sowears.net Price
+                                    </span>
+                                    <div class="flex items-baseline gap-1.5 mt-0.5">
+                                        <span class="text-lg font-extrabold ${priceDiffers ? 'text-amber-950' : 'text-stone-900'}">
+                                            Rs. ${liveWebPrice.toLocaleString()}
+                                        </span>
+                                        ${compareAtPrice > liveWebPrice ? `
+                                            <span class="text-[11px] line-through text-stone-400">
+                                                ${compareAtPrice.toLocaleString()}
+                                            </span>
+                                        ` : ''}
+                                    </div>
+                                </div>
+                            </div>
+
+                            ${priceDiffers ? `
+                                <p class="text-[11px] font-semibold text-amber-900 flex items-center gap-1.5">
+                                    <i data-lucide="tag" class="w-3.5 h-3.5 shrink-0 text-amber-600"></i>
+                                    <span>Website price differs from printed tag! Charge <strong>Rs. ${liveWebPrice.toLocaleString()}</strong>.</span>
+                                </p>
+                            ` : ''}
+                        </div>
+
+                        <!-- Branch / Location Inventory Breakdown -->
+                        <div class="p-3.5 space-y-2">
+                            <span class="block text-[10px] font-bold uppercase tracking-wider text-stone-400">
+                                Store Location & Stock Breakdown
+                            </span>
+                            <div class="divide-y divide-stone-100 border border-stone-200 rounded-xl overflow-hidden">
+                                ${product.branches.map(b => `
+                                    <div class="px-3 py-2.5 bg-white text-xs space-y-1">
+                                        <div class="flex items-center justify-between">
+                                            <span class="font-bold text-stone-800 flex items-center gap-1.5">
+                                                <i data-lucide="map-pin" class="w-3.5 h-3.5 text-emerald-600"></i>
+                                                ${b.Location} ${b.City ? `<span class="text-stone-400 font-normal">(${b.City})</span>` : ''}
+                                            </span>
+                                            <span class="font-extrabold px-2 py-0.5 rounded-md ${b.Available > 0 ? 'bg-emerald-50 text-emerald-700' : 'bg-rose-50 text-rose-600'}">
+                                                ${b.Available} Avail
+                                            </span>
+                                        </div>
+                                        <div class="flex items-center gap-3 text-[11px] text-stone-400 pl-5">
+                                            <span>Balance: <strong class="text-stone-600">${b.Balance}</strong></span>
+                                            <span>Hold: <strong class="text-stone-600">${b.Hold}</strong></span>
+                                            <span>In-Transit: <strong class="text-stone-600">${b.Intransit}</strong></span>
+                                        </div>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+
+                        <!-- Other Sizes / Colors for Same DesignNo -->
+                        ${uniqueSiblings.length > 0 ? `
+                            <div class="px-3.5 pb-3.5 space-y-1.5">
+                                <span class="block text-[10px] font-bold uppercase tracking-wider text-stone-400">
+                                    Other Sizes / Colors (${product.DesignNo})
+                                </span>
+                                <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+                                    ${uniqueSiblings.map(s => `
+                                        <button onclick="simulateScan('${s.Barcode}')" class="shrink-0 text-[11px] bg-stone-50 hover:bg-stone-100 border border-stone-200 px-2.5 py-1.5 rounded-lg flex items-center gap-1.5 transition">
+                                            <span class="font-bold text-stone-800">${s.Sizes}</span>
+                                            <span class="text-stone-500">${s.ColorName}</span>
+                                            <span class="font-bold ${s.Available > 0 ? 'text-emerald-600' : 'text-rose-500'}">(${s.Available})</span>
+                                        </button>
+                                    `).join('')}
+                                </div>
+                            </div>
+                        ` : ''}
+                    </div>
+                `;
+            });
+
+            container.innerHTML = html;
+            lucide.createIcons();
+        }
+
+        // =========================================================================
+        // 6. MOBILE CAMERA BARCODE SCANNER & TORCH CONTROL
+        // =========================================================================
+        async function toggleCameraScanner() {
+            if (isCameraRunning) {
+                await stopCameraScanner();
+            } else {
+                await startCameraScanner();
+            }
+        }
+
+        async function startCameraScanner() {
+            const container = document.getElementById('camera-container');
+            const btn = document.getElementById('camera-toggle-btn');
+            const label = document.getElementById('camera-btn-label');
+            const torchBtn = document.getElementById('torch-btn');
+
+            container.classList.remove('hidden');
+            label.textContent = "Starting Camera...";
+
+            try {
+                html5QrCode = new Html5Qrcode("reader");
+                await html5QrCode.start(
+                    { facingMode: "environment" },
+                    {
+                        fps: 12,
+                        qrbox: { width: 250, height: 130 },
+                        aspectRatio: 1.5
+                    },
+                    (decodedText) => {
+                        if (navigator.vibrate) navigator.vibrate(80);
+                        stopCameraScanner();
+                        simulateScan(decodedText);
+                        showToast("Barcode scanned!");
+                    },
+                    () => {}
+                );
+
+                isCameraRunning = true;
+                btn.classList.remove('bg-emerald-600', 'hover:bg-emerald-500');
+                btn.classList.add('bg-rose-600', 'hover:bg-rose-500');
+                label.textContent = "Stop Camera";
+                torchBtn.classList.remove('hidden');
+            } catch (err) {
+                container.classList.add('hidden');
+                label.textContent = "Scan Barcode with Camera";
+                showToast("Camera permission denied or unavailable. Use manual search or HTTPS link.");
+            }
+        }
+
+        async function stopCameraScanner() {
+            const container = document.getElementById('camera-container');
+            const btn = document.getElementById('camera-toggle-btn');
+            const label = document.getElementById('camera-btn-label');
+            const torchBtn = document.getElementById('torch-btn');
+
+            if (html5QrCode && isCameraRunning) {
+                try {
+                    await html5QrCode.stop();
+                    await html5QrCode.clear();
+                } catch (e) {}
+            }
+
+            isCameraRunning = false;
+            isTorchOn = false;
+            container.classList.add('hidden');
+            torchBtn.classList.add('hidden');
+            btn.classList.remove('bg-rose-600', 'hover:bg-rose-500');
+            btn.classList.add('bg-emerald-600', 'hover:bg-emerald-500');
+            label.textContent = "Scan Barcode with Camera";
+        }
+
+        async function toggleTorch() {
+            if (!html5QrCode || !isCameraRunning) return;
+            try {
+                isTorchOn = !isTorchOn;
+                await html5QrCode.applyVideoConstraints({
+                    advanced: [{ torch: isTorchOn }]
+                });
+                const torchBtn = document.getElementById('torch-btn');
+                torchBtn.classList.toggle('bg-amber-400', isTorchOn);
+                torchBtn.classList.toggle('text-stone-950', isTorchOn);
+                torchBtn.classList.toggle('bg-stone-800', !isTorchOn);
+                torchBtn.classList.toggle('text-amber-300', !isTorchOn);
+            } catch (e) {
+                showToast("Flashlight not supported on this device camera.");
+            }
+        }
+
+        // =========================================================================
+        // 7. ADMIN PORTAL, CSV UPLOAD & DIRECT GITHUB REPO PUSH (MM-Alam)
+        // =========================================================================
+        function getAdminPin() {
+            return localStorage.getItem('sowears_admin_pin') || '1234';
+        }
+
+        function unlockAdmin() {
+            const pinInput = document.getElementById('admin-pin-input');
+            if (pinInput.value === getAdminPin()) {
+                isAdminUnlocked = true;
+                document.getElementById('admin-lock-screen').classList.add('hidden');
+                document.getElementById('admin-dashboard').classList.remove('hidden');
+                pinInput.value = '';
+                showToast("Admin portal unlocked.");
+            } else {
+                showToast("Incorrect PIN.");
+            }
+        }
+
+        function lockAdmin() {
+            isAdminUnlocked = false;
+            document.getElementById('admin-lock-screen').classList.remove('hidden');
+            document.getElementById('admin-dashboard').classList.add('hidden');
+        }
+
+        function updateAdminPin() {
+            const newPin = document.getElementById('new-pin-input').value.trim();
+            if (!/^\d{4,6}$/.test(newPin)) {
+                showToast("PIN must be 4 to 6 numbers.");
+                return;
+            }
+            localStorage.setItem('sowears_admin_pin', newPin);
+            document.getElementById('new-pin-input').value = '';
+            document.getElementById('pin-hint-label').textContent = '****';
+            showToast("Admin PIN updated!");
+        }
+
+        function handleCSVUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const statusEl = document.getElementById('upload-status');
+            statusEl.classList.remove('hidden');
+            statusEl.textContent = "Parsing On-Hand CSV file...";
+
+            const reader = new FileReader();
+            reader.onload = async function(e) {
+                const rawText = e.target.result;
+                const cleanedRows = parseRawCSVRows(rawText);
+
+                if (!cleanedRows || cleanedRows.length === 0) {
+                    statusEl.textContent = "Error: CSV file is empty or missing Barcode/ItemName columns.";
+                    return;
+                }
+
+                inventoryData = cleanedRows;
+                await saveToIndexedDB('inventory', inventoryData);
+                updateBadges();
+
+                const ghToken = localStorage.getItem('sowears_github_token');
+                if (ghToken) {
+                    statusEl.innerHTML = `Cleaned <strong>${cleanedRows.length.toLocaleString()}</strong> rows. Pushing to GitHub <strong>${GITHUB_OWNER}/${GITHUB_REPO}</strong>...`;
+                    const pushed = await pushInventoryToGitHub(ghToken, inventoryData);
+                    if (pushed) {
+                        statusEl.innerHTML = `<strong>Synced to GitHub!</strong> ${cleanedRows.length.toLocaleString()} rows pushed to <code>${GITHUB_INVENTORY_PATH}</code>. Staff phones will update within 60 seconds.`;
+                    } else {
+                        statusEl.innerHTML = `Loaded <strong>${cleanedRows.length.toLocaleString()}</strong> rows locally, but GitHub push failed (check Token permissions).`;
+                    }
+                } else {
+                    statusEl.innerHTML = `Loaded <strong>${cleanedRows.length.toLocaleString()}</strong> rows locally! Save a GitHub Token below for 1-click auto-sync to all staff phones, or tap Download Clean CSV.`;
+                    showToast(`Loaded ${cleanedRows.length.toLocaleString()} stock rows!`);
+                }
+            };
+            reader.onerror = function() {
+                statusEl.textContent = "Failed to read CSV file.";
+            };
+            reader.readAsText(file);
+        }
+
+        function buildCleanCSVString(rows) {
+            return Papa.unparse(rows.map(r => ({
+                Barcode: cleanBarcode(r.Barcode),
+                AlternateBarcode: cleanBarcode(r.AlternateBarcode || ''),
+                DesignNo: r.DesignNo || '',
+                ItemName: r.ItemName || '',
+                ColorName: r.ColorName || '',
+                Sizes: r.Sizes || '',
+                Brand: r.Brand || 'SOWEARS',
+                Location: r.Location || 'MM ALAM',
+                City: r.City || '',
+                AvailableforSales: r.AvailableforSales ?? 0,
+                BalanceStock: r.BalanceStock ?? 0,
+                Hold: r.Hold ?? 0,
+                Intransit: r.Intransit ?? 0,
+                RetailPrice: r.RetailPrice ?? 0
+            })));
+        }
+
+        function downloadCleanInventoryCSV() {
+            const csvString = buildCleanCSVString(inventoryData);
+            const blob = new Blob([csvString], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = 'stock.csv';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+            showToast("Downloaded clean stock.csv! Replace stock.csv in MM-Alam/Inventory-scan-.");
+        }
+
+        async function saveGithubToken() {
+            const token = document.getElementById('github-token-input').value.trim();
+            localStorage.setItem('sowears_github_token', token);
+
+            if (!token) {
+                document.getElementById('github-status-badge').textContent = 'No Token';
+                showToast("GitHub token cleared.");
+                return;
+            }
+
+            document.getElementById('github-status-badge').textContent = 'Token Saved';
+            document.getElementById('github-status-badge').className = 'text-[10px] font-bold bg-emerald-100 text-emerald-800 px-2 py-1 rounded-lg';
+            showToast("Token saved! Pushing current stock to GitHub...");
+            await pushInventoryToGitHub(token, inventoryData);
+        }
+
+        function utf8ToBase64(str) {
+            const bytes = new TextEncoder().encode(str);
+            let binary = '';
+            for (let i = 0; i < bytes.byteLength; i++) {
+                binary += String.fromCharCode(bytes[i]);
+            }
+            return btoa(binary);
+        }
+
+        async function pushInventoryToGitHub(token, rows) {
+            const apiUrl = `https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents/${GITHUB_INVENTORY_PATH}`;
+            try {
+                // 1. Check if inventory.csv already exists in the repo to get its current SHA
+                let existingSha = null;
+                const getRes = await fetch(`${apiUrl}?ref=${GITHUB_BRANCH}`, {
+                    headers: {
+                        'Authorization': `Bearer ${token}`,
+                        'Accept': 'application/vnd.github+json'
+                    }
+                });
+                if (getRes.ok) {
+                    const existingFile = await getRes.json();
+                    existingSha = existingFile.sha;
+                }
+
+                // 2. Encode clean CSV to Base64 and commit to GitHub
+                const csvContent = buildCleanCSVString(rows);
+                const bodyPayload = {
+                    message: `Update On-Hand inventory (${rows.length} items) via SOWEARS POS`,
+                    content: utf8ToBase64(csvContent),
+                    branch: GITHUB_BRANCH
+                };
+                if (existingSha) {
+                    bodyPayload.sha = existingSha;
+                }
+
+                const putRes = await fetch(apiUrl, {
+                    method: 'PUT',
+                    headers: {
+                        'Authorization': `Bearer ${token}`,
+                        'Accept': 'application/vnd.github+json',
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(bodyPayload)
+                });
+
+                if (!putRes.ok) {
+                    const errJson = await putRes.json().catch(() => ({}));
+                    throw new Error(errJson.message || `HTTP ${putRes.status}`);
+                }
+
+                showToast("Pushed inventory.csv to GitHub! Staff phones will sync automatically.");
+                return true;
+            } catch (err) {
+                showToast(`GitHub push error: ${err.message}`);
+                return false;
+            }
+        }
+
+        async function resetToDefaultData() {
+            const ok = await pullFromGitHubRepo(true);
+            if (!ok) {
+                inventoryData = [...DEFAULT_INVENTORY];
+                await saveToIndexedDB('inventory', inventoryData);
+                updateBadges();
+                showToast("Restored built-in SOWEARS sample rows.");
+            }
+        }
+
+        // =========================================================================
+        // 8. TAB NAVIGATION & TOASTS
+        // =========================================================================
+        function switchTab(tabName) {
+            if (tabName !== 'scanner' && isCameraRunning) {
+                stopCameraScanner();
+            }
+
+            ['scanner', 'admin', 'guide'].forEach(t => {
+                document.getElementById(`view-${t}`).classList.add('hidden');
+                const navBtn = document.getElementById(`nav-${t}`);
+                navBtn.classList.remove('bg-stone-100', 'text-stone-900', 'font-bold');
+                navBtn.classList.add('text-stone-500', 'font-medium');
+            });
+
+            document.getElementById(`view-${tabName}`).classList.remove('hidden');
+            const activeNav = document.getElementById(`nav-${tabName}`);
+            activeNav.classList.add('bg-stone-100', 'text-stone-900', 'font-bold');
+            activeNav.classList.remove('text-stone-500', 'font-medium');
+        }
+
+        let toastTimer = null;
+        function showToast(msg) {
+            const banner = document.getElementById('toast-banner');
+            document.getElementById('toast-message').textContent = msg;
+            banner.classList.remove('hidden');
+
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                banner.classList.add('hidden');
+            }, 3200);
+        }
+    </script>
+</body>
+</html>
