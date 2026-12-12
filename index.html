@@ -662,7 +662,8 @@
                                 title: v.title || '',
                                 sku: String(v.sku || '').trim(),
                                 price: parseFloat(v.price) || price,
-                                compareAtPrice: parseFloat(v.compare_at_price) || compareAt
+                                compareAtPrice: parseFloat(v.compare_at_price) || compareAt,
+                                available: typeof v.available === 'boolean' ? v.available : undefined
                             }))
                         });
                     });
@@ -710,6 +711,71 @@
          * Matches a CSV product row against the live sowears.net Shopify catalog
          * using ItemName (exact or fuzzy) and DesignNo / SKU fallback.
          */
+
+        // ---- Size-wise: in store vs online (added) ----
+        function sizeTokens(t) {
+            return String(t || '').split(/[\/,|]| - /).map(x => normalizeText(x)).filter(Boolean);
+        }
+        function sizeRank(k) {
+            const o = ['xxs', 'xs', 's', 'm', 'l', 'xl', 'xxl', '2xl', 'xxxl', '3xl', 'free', 'default'];
+            const i = o.indexOf(k);
+            if (i >= 0) return i;
+            const n = parseFloat(k);
+            return isNaN(n) ? 100 : 20 + n;
+        }
+        function escHtml(x) {
+            return String(x == null ? '' : x).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+        }
+        function buildSizeTableHtml(product, webMatch) {
+            if (!product.DesignNo || product.DesignNo === 'N/A') return '';
+            const nc = normalizeText(product.ColorName);
+            const rows = inventoryData.filter(r => r.DesignNo === product.DesignNo && (!nc || normalizeText(r.ColorName) === nc));
+            if (!rows.length) return '';
+            const store = {}, label = {};
+            rows.forEach(r => {
+                const k = normalizeText(r.Sizes) || 'default';
+                store[k] = (store[k] || 0) + Number(r.AvailableforSales ?? r.BalanceStock ?? 0);
+                label[k] = r.Sizes || 'Default';
+            });
+            let vs = ((webMatch && webMatch.variants) || []).filter(v => typeof v.available === 'boolean');
+            if (nc) {
+                const cv = vs.filter(v => sizeTokens(v.title).some(t => t === nc || (t.length > 2 && (nc.includes(t) || t.includes(nc)))));
+                if (cv.length) vs = cv;
+            }
+            const web = {}, extra = [], keys = Object.keys(store);
+            vs.forEach(v => {
+                const tk = sizeTokens(v.title);
+                let k = keys.find(s => tk.includes(s));
+                if (!k && vs.length === 1 && keys.length === 1) k = keys[0];
+                if (k) web[k] = web[k] || v.available; else extra.push(v);
+            });
+            const hasWeb = vs.length > 0;
+            const cur = normalizeText(product.Sizes) || 'default';
+            const cell = (txt, good) => `<span class="font-bold ${good ? 'text-emerald-600' : 'text-rose-500'}">${txt}</span>`;
+            const line = (name, stockCell, onlineCell, isCur) => `
+                <div class="grid grid-cols-3 px-2.5 py-1.5 border-t border-stone-100 ${isCur ? 'bg-amber-50' : ''}">
+                    <span class="font-bold text-stone-800">${escHtml(name)}${isCur ? ' ◀' : ''}</span>${stockCell}${onlineCell}
+                </div>`;
+            let body = keys.sort((a, b) => sizeRank(a) - sizeRank(b)).map(k => {
+                const n = store[k];
+                const on = !hasWeb ? '<span class="text-stone-400">—</span>'
+                    : web[k] === true ? cell('Available', true)
+                    : web[k] === false ? cell('Sold out', false)
+                    : '<span class="text-stone-400">Not listed</span>';
+                return line(label[k], cell(n, n > 0), on, k === cur);
+            }).join('');
+            body += extra.map(v => line(v.title, '<span class="text-stone-400">—</span>', cell(v.available ? 'Available' : 'Sold out', v.available), false)).join('');
+            return `
+                <div class="px-3.5 pb-3.5">
+                    <span class="block text-[10px] font-bold uppercase tracking-wider text-stone-400 mb-1.5">Size-wise: In Store vs Online</span>
+                    <div class="rounded-xl border border-stone-200 overflow-hidden text-[12px]">
+                        <div class="grid grid-cols-3 bg-stone-50 px-2.5 py-1.5 font-bold text-stone-500 text-[10px] uppercase tracking-wider"><span>Size</span><span>In store</span><span>Online</span></div>
+                        ${body}
+                    </div>
+                    ${hasWeb ? '' : '<p class="text-[10px] text-stone-400 mt-1">Online sizes appear after the website prices refresh.</p>'}
+                </div>`;
+        }
+
         function findWebsiteMatch(csvProduct) {
             if (!shopifyCatalog || shopifyCatalog.length === 0) return null;
 
@@ -738,7 +804,9 @@
             // Check if a specific size/color variant has its own price
             const normSize = normalizeText(csvProduct.Sizes);
             const normColor = normalizeText(csvProduct.ColorName);
-            const variantMatch = match.variants.find(v => {
+            const sizeHit = match.variants.filter(v => normSize && sizeTokens(v.title).includes(normSize));
+            const colorHit = sizeHit.filter(v => normColor && sizeTokens(v.title).some(t => t === normColor || (t.length > 2 && (normColor.includes(t) || t.includes(normColor)))));
+            const variantMatch = colorHit[0] || sizeHit[0] || match.variants.find(v => {
                 const vNorm = normalizeText(v.title);
                 return (normSize && vNorm.includes(normSize)) || (normColor && vNorm.includes(normColor));
             });
@@ -748,6 +816,7 @@
                 price: variantMatch ? variantMatch.price : match.price,
                 compareAtPrice: variantMatch ? variantMatch.compareAtPrice : match.compareAtPrice,
                 image: match.image,
+                variants: match.variants,
                 url: `https://sowears.net/products/${match.handle}`
             };
         }
@@ -1058,6 +1127,8 @@
                                 `).join('')}
                             </div>
                         </div>
+
+                        ${buildSizeTableHtml(product, webMatch)}
 
                         <!-- Other Sizes / Colors for Same DesignNo -->
                         ${uniqueSiblings.length > 0 ? `
