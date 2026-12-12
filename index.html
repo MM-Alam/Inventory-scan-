@@ -658,6 +658,7 @@
                             price: price,
                             compareAtPrice: compareAt,
                             image: image,
+                            sizeChart: extractSizeChart(p),
                             variants: (p.variants || []).map(v => ({
                                 title: v.title || '',
                                 sku: String(v.sku || '').trim(),
@@ -776,6 +777,59 @@
                 </div>`;
         }
 
+
+        // ---- Size chart from sowears.net product page (added) ----
+        function extractSizeChart(p) {
+            const out = { rows: null, img: '' };
+            try {
+                const doc = new DOMParser().parseFromString(p.body_html || '', 'text/html');
+                const kw = /\b(xs|s|m|l|xl|xxl|bust|chest|waist|hip|hips|length|shoulder|sleeve|inch|inches|cm|size)\b/i;
+                for (const t of doc.querySelectorAll('table')) {
+                    const rows = [...t.querySelectorAll('tr')]
+                        .map(r => [...r.children].map(c => (c.textContent || '').replace(/\s+/g, ' ').trim()))
+                        .filter(r => r.some(Boolean));
+                    if (rows.length >= 2 && rows[0].length >= 2 && rows.slice(0, 3).some(r => r.some(c => kw.test(c)))) {
+                        out.rows = rows.slice(0, 15).map(r => r.slice(0, 10));
+                        break;
+                    }
+                }
+                const im = [...doc.querySelectorAll('img')].find(i => /size|chart|measure|guide/i.test((i.getAttribute('src') || '') + ' ' + (i.getAttribute('alt') || '')));
+                if (im) out.img = im.getAttribute('src') || '';
+            } catch (e) { /* ignore */ }
+            if (!out.img && p.images) {
+                for (const i of p.images) {
+                    if (/size|chart|measure/i.test((i.alt || '') + ' ' + String(i.src || '').split('/').pop())) { out.img = i.src; break; }
+                }
+            }
+            if (out.img.startsWith('//')) out.img = 'https:' + out.img;
+            return (out.rows || out.img) ? out : null;
+        }
+        function buildSizeChartHtml(product, webMatch) {
+            if (!webMatch) return '';
+            const sc = webMatch.sizeChart, link = webMatch.url;
+            const linkHtml = link ? `<a href="${escHtml(link)}" target="_blank" rel="noopener" class="inline-block mt-2 text-[11px] font-bold text-stone-500 underline">Open product page on sowears.net</a>` : '';
+            if (!sc) return `<div class="px-3.5 pb-3.5">${linkHtml}</div>`;
+            const cur = normalizeText(product.Sizes);
+            let tbl = '';
+            if (sc.rows) {
+                const hdr = sc.rows[0].map(normalizeText);
+                const hiCols = new Set(hdr.map((h, i) => (h === cur ? i : -1)).filter(i => i >= 0));
+                tbl = '<div class="overflow-x-auto"><table class="w-full text-[11px]">' + sc.rows.map((r, ri) => '<tr>' + r.map((c, ci) => {
+                    const hit = hiCols.has(ci) || (ri > 0 && normalizeText(r[0]) === cur);
+                    const head = ri === 0 || ci === 0;
+                    return `<td class="px-2 py-1 border border-stone-100 ${head ? 'font-bold bg-stone-50' : ''} ${hit ? 'bg-amber-100 text-amber-900 font-bold' : ''}">${escHtml(c)}</td>`;
+                }).join('') + '</tr>').join('') + '</table></div>';
+            }
+            const img = sc.img && /^https:\/\//.test(sc.img) ? `<img src="${escHtml(sc.img)}" loading="lazy" alt="Size chart" class="w-full rounded-lg border border-stone-200 mt-2">` : '';
+            return `
+                <div class="px-3.5 pb-3.5">
+                    <details class="rounded-xl border border-stone-200 overflow-hidden">
+                        <summary class="px-2.5 py-2 text-[11px] font-bold uppercase tracking-wider text-stone-600 cursor-pointer bg-stone-50">Size chart (measurements)</summary>
+                        <div class="p-2.5">${tbl}${img}${linkHtml}</div>
+                    </details>
+                </div>`;
+        }
+
         function findWebsiteMatch(csvProduct) {
             if (!shopifyCatalog || shopifyCatalog.length === 0) return null;
 
@@ -817,6 +871,7 @@
                 compareAtPrice: variantMatch ? variantMatch.compareAtPrice : match.compareAtPrice,
                 image: match.image,
                 variants: match.variants,
+                sizeChart: match.sizeChart,
                 url: `https://sowears.net/products/${match.handle}`
             };
         }
@@ -1129,6 +1184,7 @@
                         </div>
 
                         ${buildSizeTableHtml(product, webMatch)}
+                        ${buildSizeChartHtml(product, webMatch)}
 
                         <!-- Other Sizes / Colors for Same DesignNo -->
                         ${uniqueSiblings.length > 0 ? `
