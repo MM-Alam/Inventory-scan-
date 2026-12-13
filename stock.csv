@@ -1,6 +1,6 @@
 Barcode,AlternateBarcode,DesignNo,ItemName,ColorName,Sizes,Brand,Location,City,AvailableforSales,BalanceStock,Hold,Intransit,RetailPrice
 730,,PKG-GBP-0349,Gift Box Packaging,Default,Default,SOWEARS,MM ALAM,LAHORE,3,3,0,0,390
-3486,,shopping bag -002,Sowears Shopping Bag,Default,M,SOWEARS,MM ALAM,LAHORE,497,497,0,0,30
+3486,,shopping bag -002,Sowears Shopping Bag,Default,M,SOWEARS,MM ALAM,LAHORE,487,487,0,0,30
 5313,,ACS-0900-111,Essential Chiffon Hijab / Stole - Beige,Beige,Default,SOWEARS,MM ALAM,LAHORE,4,4,0,0,1450
 5317,,STOLE-0905-115,Essential Chiffon Hijab / Stole - Dusty Pink,Default,Default,SOWEARS,MM ALAM,LAHORE,5,5,0,0,1450
 5318,,STOLE-0906-116,Essential Chiffon Hijab / Stole - Ice Blue,Default,Default,SOWEARS,MM ALAM,LAHORE,1,1,0,0,1450
@@ -92,7 +92,7 @@ Barcode,AlternateBarcode,DesignNo,ItemName,ColorName,Sizes,Brand,Location,City,A
 12322,,COAT-VLWBC-01031,Vela Long Winter Beige Coat,Beige,S,SOWEARS,MM ALAM,LAHORE,4,4,0,0,19950
 12325,,COAT-VLWBC-01032,Vela Long Winter Brown Coat,Brown,M,SOWEARS,MM ALAM,LAHORE,1,1,0,0,19950
 12481,,SWTR-LLHK3FS-01059,Love Loom Hand Knitted 3D Floral Sweater,Default,ONE SIZE,SOWEARS,MM ALAM,LAHORE,3,3,0,0,14450
-12578,,COAT-GPJ-01120,Gathered Plum Jacket,Default,L,SOWEARS,MM ALAM,LAHORE,2,2,0,0,14450
+12578,,COAT-GPJ-01120,Gathered Plum Jacket,Default,L,SOWEARS,MM ALAM,LAHORE,1,1,0,0,14450
 12579,,COAT-GPJ-01120,Gathered Plum Jacket,Default,M,SOWEARS,MM ALAM,LAHORE,3,3,0,0,14450
 12580,,COAT-GPJ-01120,Gathered Plum Jacket,Default,S,SOWEARS,MM ALAM,LAHORE,3,3,0,0,14450
 12582,,COAT-GPJ-01120,Gathered Plum Jacket,Default,XS,SOWEARS,MM ALAM,LAHORE,1,1,0,0,14450
@@ -351,7 +351,7 @@ Barcode,AlternateBarcode,DesignNo,ItemName,ColorName,Sizes,Brand,Location,City,A
 15313,,PANTS-SEBABP-01675,Senna Embellished Brown And Beige Pants,Brown,XS,SOWEARS,MM ALAM,LAHORE,1,1,0,0,5950
 15316,,PANTS-SEBABP-01675,Senna Embellished Brown And Beige Pants,Brown,L,SOWEARS,MM ALAM,LAHORE,1,1,0,0,5950
 15326,,SHIRT-EBCSSS-01672,Enid Black Contrast Soft Sweat Shirt,Black,S,SOWEARS,MM ALAM,LAHORE,1,1,0,0,5950
-15328,,SHIRT-EBCSSS-01672,Enid Black Contrast Soft Sweat Shirt,Black,L,SOWEARS,MM ALAM,LAHORE,3,3,0,0,5950
+15328,,SHIRT-EBCSSS-01672,Enid Black Contrast Soft Sweat Shirt,Black,L,SOWEARS,MM ALAM,LAHORE,2,2,0,0,5950
 15329,,SHIRT-EBCSSS-01672,Enid Black Contrast Soft Sweat Shirt,Black,XL,SOWEARS,MM ALAM,LAHORE,1,1,0,0,5950
 15330,,SHIRT-EBCSSS-01672,Enid Black Contrast Soft Sweat Shirt,Black,XXL,SOWEARS,MM ALAM,LAHORE,1,1,0,0,5950
 15332,,PANTS-EBCSSP-01673,Enid Black Contrast Soft Sweat Pants,Black,S,SOWEARS,MM ALAM,LAHORE,2,2,0,0,5950
@@ -393,7 +393,7 @@ Barcode,AlternateBarcode,DesignNo,ItemName,ColorName,Sizes,Brand,Location,City,A
 15430,,DRS-EBAWELD-01697,Emfer Blue And White Embroidered Long Dress,Blue ,L,SOWEARS,MM ALAM,LAHORE,1,1,0,0,11950
 15440,,DRS-RGAWLD-01699,Rhea Green And White Long Dress,Green,S,SOWEARS,MM ALAM,LAHORE,2,2,0,0,6950
 15445,,DRS-RBAWLD-01700,Rhea Blue And White Long Dress,Blue ,XS,SOWEARS,MM ALAM,LAHORE,2,2,0,0,6950
-15446,,DRS-RBAWLD-01700,Rhea Blue And White Long Dress,Blue ,S,SOWEARS,MM ALAM,LAHORE,2,2,0,0,6950
+15446,,DRS-RBAWLD-01700,Rhea Blue And White Long Dress,Blue ,S,SOWEARS,MM ALAM,LAHORE,1,1,0,0,6950
 15467,,SHIRT-VCS-01704,Vallea Crochet Shirt,Default,XL,SOWEARS,MM ALAM,LAHORE,1,1,0,0,5950
 15468,,SHIRT-VCS-01704,Vallea Crochet Shirt,Default,XXL,SOWEARS,MM ALAM,LAHORE,2,2,0,0,5950
 15470,,PANTS-VCP-01705,Vallea Crochet Pants,Default,S,SOWEARS,MM ALAM,LAHORE,1,1,0,0,6950
@@ -469,7 +469,7 @@ Barcode,AlternateBarcode,DesignNo,ItemName,ColorName,Sizes,Brand,Location,City,A
 15625,,SHIRT-ESSCS-01721,Eryx Soft Sweat Crop Shirt,Default,L,SOWEARS,MM ALAM,LAHORE,2,2,0,0,5950
 15626,,SHIRT-ESSCS-01721,Eryx Soft Sweat Crop Shirt,Default,XL,SOWEARS,MM ALAM,LAHORE,2,2,0,0,5950
 15627,,SHIRT-ESSCS-01721,Eryx Soft Sweat Crop Shirt,Default,XXL,SOWEARS,MM ALAM,LAHORE,1,1,0,0,5950
-15628,,DRS-ESSLD-01722,Eryx Soft Sweat Long Dress,Default,XS,SOWEARS,MM ALAM,LAHORE,1,1,0,0,7950
+15628,,DRS-ESSLD-01722,Eryx Soft Sweat Long Dress,Default,XS,SOWEARS,MM ALAM,LAHORE,0,0,0,0,7950
 15631,,DRS-ESSLD-01722,Eryx Soft Sweat Long Dress,Default,L,SOWEARS,MM ALAM,LAHORE,1,1,0,0,7950
 15632,,DRS-ESSLD-01722,Eryx Soft Sweat Long Dress,Default,XL,SOWEARS,MM ALAM,LAHORE,1,1,0,0,7950
 15633,,DRS-ESSLD-01722,Eryx Soft Sweat Long Dress,Default,XXL,SOWEARS,MM ALAM,LAHORE,1,1,0,0,7950
@@ -576,7 +576,7 @@ Barcode,AlternateBarcode,DesignNo,ItemName,ColorName,Sizes,Brand,Location,City,A
 15939,,PANTS-AABBPB-01794,Aiko Black Active Bell Bottom Pants,Black,M,SOWEARS,MM ALAM,LAHORE,2,2,0,0,5950
 15940,,PANTS-AABBPB-01794,Aiko Black Active Bell Bottom Pants,Black,L,SOWEARS,MM ALAM,LAHORE,2,2,0,0,5950
 15941,,PANTS-AABBPB-01794,Aiko Black Active Bell Bottom Pants,Black,XL,SOWEARS,MM ALAM,LAHORE,3,3,0,0,5950
-15972,,DRS-BDWCMLD-01798,Blush Drape Water Colour Mesh Long Dress,Default,XXL,SOWEARS,MM ALAM,LAHORE,1,1,0,0,12950
+15972,,DRS-BDWCMLD-01798,Blush Drape Water Colour Mesh Long Dress,Default,XXL,SOWEARS,MM ALAM,LAHORE,0,0,0,0,12950
 15973,,SHIRT-KGES-01799,Kiara Grey Embellished Shirt,Grey,XS,SOWEARS,MM ALAM,LAHORE,2,2,0,0,6950
 15974,,SHIRT-KGES-01799,Kiara Grey Embellished Shirt,Grey,S,SOWEARS,MM ALAM,LAHORE,1,1,0,0,6950
 15975,,SHIRT-KGES-01799,Kiara Grey Embellished Shirt,Grey,M,SOWEARS,MM ALAM,LAHORE,2,2,0,0,6950
@@ -806,7 +806,7 @@ Barcode,AlternateBarcode,DesignNo,ItemName,ColorName,Sizes,Brand,Location,City,A
 16714,,DRS-MLFLDV-01951,Mistlace Lavender Floral Long Dress V2,Lavender,M,SOWEARS,MM ALAM,LAHORE,1,1,0,0,9950
 16716,,DRS-MLFLDV-01951,Mistlace Lavender Floral Long Dress V2,Lavender,XL,SOWEARS,MM ALAM,LAHORE,1,1,0,0,9950
 16717,,DRS-MLFLDV-01951,Mistlace Lavender Floral Long Dress V2,Lavender,XXL,SOWEARS,MM ALAM,LAHORE,1,1,0,0,9950
-16719,,DRS-NSSLD-01952,Naomi Sage Smock Long Dress,Sage,S,SOWEARS,MM ALAM,LAHORE,2,2,0,0,8950
+16719,,DRS-NSSLD-01952,Naomi Sage Smock Long Dress,Sage,S,SOWEARS,MM ALAM,LAHORE,1,1,0,0,8950
 16725,,SKIRT-SCBS-01953,Sable Crochet Beige Skirt,Beige,S,SOWEARS,MM ALAM,LAHORE,2,2,0,0,5950
 16726,,SKIRT-SCBS-01953,Sable Crochet Beige Skirt,Beige,M,SOWEARS,MM ALAM,LAHORE,1,1,0,0,5950
 16727,,SKIRT-SCBS-01953,Sable Crochet Beige Skirt,Beige,L,SOWEARS,MM ALAM,LAHORE,1,1,0,0,5950
@@ -1040,7 +1040,7 @@ Barcode,AlternateBarcode,DesignNo,ItemName,ColorName,Sizes,Brand,Location,City,A
 17139,,DRS-SSCDMD-02037,Shae Sakura Cinched Drape Mesh Dress,Default,XXL,SOWEARS,MM ALAM,LAHORE,2,2,0,0,11950
 17150,,DRS-MBTPD-02039,Maura Beige Textured Panel Dress,Beige,XL,SOWEARS,MM ALAM,LAHORE,2,2,0,0,9950
 17151,,DRS-MBTPD-02039,Maura Beige Textured Panel Dress,Beige,XXL,SOWEARS,MM ALAM,LAHORE,2,2,0,0,9950
-17157,,DRS-KELD-02040,Kathleen Embellished Long Dress,Default,XXL,SOWEARS,MM ALAM,LAHORE,2,2,0,0,14450
+17157,,DRS-KELD-02040,Kathleen Embellished Long Dress,Default,XXL,SOWEARS,MM ALAM,LAHORE,1,1,0,0,14450
 17170,,SHIRT-MSCLS-02043,Martha Sage Cinched Linen Shirt,Sage,XS,SOWEARS,MM ALAM,LAHORE,2,2,0,0,5950
 17171,,SHIRT-MSCLS-02043,Martha Sage Cinched Linen Shirt,Sage,S,SOWEARS,MM ALAM,LAHORE,3,3,0,0,5950
 17172,,SHIRT-MSCLS-02043,Martha Sage Cinched Linen Shirt,Sage,M,SOWEARS,MM ALAM,LAHORE,3,3,0,0,5950
@@ -1060,7 +1060,7 @@ Barcode,AlternateBarcode,DesignNo,ItemName,ColorName,Sizes,Brand,Location,City,A
 17198,,SKIRT-RSLS-WV-02047,Rena Summer Lace Skirt - White V2,White,XL,SOWEARS,MM ALAM,LAHORE,2,2,0,0,6950
 17199,,SKIRT-RSLS-WV-02047,Rena Summer Lace Skirt - White V2,White,XXL,SOWEARS,MM ALAM,LAHORE,2,2,0,0,6950
 17200,,DRS-DDBDPD-02048,Daysi Denim Button Down Panel Dress,Default,XS,SOWEARS,MM ALAM,LAHORE,2,2,0,0,11950
-17201,,DRS-DDBDPD-02048,Daysi Denim Button Down Panel Dress,Default,S,SOWEARS,MM ALAM,LAHORE,2,2,0,0,11950
+17201,,DRS-DDBDPD-02048,Daysi Denim Button Down Panel Dress,Default,S,SOWEARS,MM ALAM,LAHORE,1,1,0,0,11950
 17202,,DRS-DDBDPD-02048,Daysi Denim Button Down Panel Dress,Default,M,SOWEARS,MM ALAM,LAHORE,1,1,0,0,11950
 17204,,DRS-DDBDPD-02048,Daysi Denim Button Down Panel Dress,Default,XL,SOWEARS,MM ALAM,LAHORE,2,2,0,0,11950
 17206,,DRS-MDPLD-02049,Marvin Denim Panel Long Dress,Default,XS,SOWEARS,MM ALAM,LAHORE,1,1,0,0,11950
@@ -1078,6 +1078,7 @@ Barcode,AlternateBarcode,DesignNo,ItemName,ColorName,Sizes,Brand,Location,City,A
 17220,,PANTS-BCLP-02051,Beulah Contast Lace Pants,Default,M,SOWEARS,MM ALAM,LAHORE,2,2,0,0,5950
 17221,,PANTS-BCLP-02051,Beulah Contast Lace Pants,Default,L,SOWEARS,MM ALAM,LAHORE,2,2,0,0,5950
 17223,,PANTS-BCLP-02051,Beulah Contast Lace Pants,Default,XXL,SOWEARS,MM ALAM,LAHORE,1,1,0,0,5950
+17227,,DRS-ACTLD-02052,April Crimson Tulle Long Dress,Default,L,SOWEARS,MM ALAM,LAHORE,1,1,0,0,12950
 17228,,DRS-ACTLD-02052,April Crimson Tulle Long Dress,Default,XL,SOWEARS,MM ALAM,LAHORE,2,2,0,0,12950
 17229,,DRS-ACTLD-02052,April Crimson Tulle Long Dress,Default,XXL,SOWEARS,MM ALAM,LAHORE,2,2,0,0,12950
 17230,,SHIRT-EBES-02053,Emilio Brown Embroidered Shirt,Brown,XS,SOWEARS,MM ALAM,LAHORE,2,2,0,0,6950
@@ -1156,11 +1157,11 @@ Barcode,AlternateBarcode,DesignNo,ItemName,ColorName,Sizes,Brand,Location,City,A
 17360,,DRS-BEWPD-02074,Biancha Earthy Wine Panel Dress,Default,L,SOWEARS,MM ALAM,LAHORE,4,4,0,0,8950
 17361,,DRS-BEWPD-02074,Biancha Earthy Wine Panel Dress,Default,XL,SOWEARS,MM ALAM,LAHORE,3,3,0,0,8950
 17362,,DRS-BEWPD-02074,Biancha Earthy Wine Panel Dress,Default,XXL,SOWEARS,MM ALAM,LAHORE,1,1,0,0,8950
-17364,,SHIRT-TCCS-02075,Tessie Crochet Contrast Shirt,Default,S,SOWEARS,MM ALAM,LAHORE,3,3,0,0,5950
+17364,,SHIRT-TCCS-02075,Tessie Crochet Contrast Shirt,Default,S,SOWEARS,MM ALAM,LAHORE,2,2,0,0,5950
 17366,,SHIRT-TCCS-02075,Tessie Crochet Contrast Shirt,Default,L,SOWEARS,MM ALAM,LAHORE,1,1,0,0,5950
 17367,,SHIRT-TCCS-02075,Tessie Crochet Contrast Shirt,Default,XL,SOWEARS,MM ALAM,LAHORE,2,2,0,0,5950
 17368,,SHIRT-TCCS-02075,Tessie Crochet Contrast Shirt,Default,XXL,SOWEARS,MM ALAM,LAHORE,2,2,0,0,5950
-17370,,PANTS-TCCP-02076,Tessie Crochet Contrast Pants,Default,S,SOWEARS,MM ALAM,LAHORE,3,3,0,0,5950
+17370,,PANTS-TCCP-02076,Tessie Crochet Contrast Pants,Default,S,SOWEARS,MM ALAM,LAHORE,2,2,0,0,5950
 17372,,PANTS-TCCP-02076,Tessie Crochet Contrast Pants,Default,L,SOWEARS,MM ALAM,LAHORE,1,1,0,0,5950
 17373,,PANTS-TCCP-02076,Tessie Crochet Contrast Pants,Default,XL,SOWEARS,MM ALAM,LAHORE,1,1,0,0,5950
 17374,,PANTS-TCCP-02076,Tessie Crochet Contrast Pants,Default,XXL,SOWEARS,MM ALAM,LAHORE,1,1,0,0,5950
@@ -1301,7 +1302,7 @@ Barcode,AlternateBarcode,DesignNo,ItemName,ColorName,Sizes,Brand,Location,City,A
 17591,,DRS-LSCFLD-02111,Larissa Scalloped Contrast Flowy Long Dress,Default,XS,SOWEARS,MM ALAM,LAHORE,2,2,0,0,9950
 17592,,DRS-LSCFLD-02111,Larissa Scalloped Contrast Flowy Long Dress,Default,S,SOWEARS,MM ALAM,LAHORE,4,4,0,0,9950
 17593,,DRS-LSCFLD-02111,Larissa Scalloped Contrast Flowy Long Dress,Default,M,SOWEARS,MM ALAM,LAHORE,4,4,0,0,9950
-17594,,DRS-LSCFLD-02111,Larissa Scalloped Contrast Flowy Long Dress,Default,L,SOWEARS,MM ALAM,LAHORE,3,3,0,0,9950
+17594,,DRS-LSCFLD-02111,Larissa Scalloped Contrast Flowy Long Dress,Default,L,SOWEARS,MM ALAM,LAHORE,2,2,0,0,9950
 17595,,DRS-LSCFLD-02111,Larissa Scalloped Contrast Flowy Long Dress,Default,XL,SOWEARS,MM ALAM,LAHORE,2,2,0,0,9950
 17596,,DRS-LSCFLD-02111,Larissa Scalloped Contrast Flowy Long Dress,Default,XXL,SOWEARS,MM ALAM,LAHORE,2,2,0,0,9950
 17597,,SHIRT-ZBVPS-02113,Zelena Brown Velvet Pleated Shirt,Brown,XS,SOWEARS,MM ALAM,LAHORE,2,2,0,0,6950
@@ -1370,7 +1371,7 @@ Barcode,AlternateBarcode,DesignNo,ItemName,ColorName,Sizes,Brand,Location,City,A
 17679,,SHIRT-MFSS-02126,Maliah Floral Smock Shirt,Default,L,SOWEARS,MM ALAM,LAHORE,1,1,0,0,5950
 17680,,SHIRT-MFSS-02126,Maliah Floral Smock Shirt,Default,XL,SOWEARS,MM ALAM,LAHORE,2,2,0,0,5950
 17681,,SHIRT-MFSS-02126,Maliah Floral Smock Shirt,Default,XXL,SOWEARS,MM ALAM,LAHORE,1,1,0,0,5950
-17693,,DRS-EPPLD-02128,Erica Plum Velvet Pleated Long Dress,Plum,XXL,SOWEARS,MM ALAM,LAHORE,2,2,0,0,9950
+17693,,DRS-EPPLD-02128,Erica Plum Velvet Pleated Long Dress,Plum,XXL,SOWEARS,MM ALAM,LAHORE,1,1,0,0,9950
 17706,,SHIRT-ABAPS-02131,Azlyn Brown Asymmetric Pleated Shirt,Brown,XS,SOWEARS,MM ALAM,LAHORE,2,2,0,0,5950
 17707,,SHIRT-ABAPS-02131,Azlyn Brown Asymmetric Pleated Shirt,Brown,S,SOWEARS,MM ALAM,LAHORE,2,2,0,0,5950
 17708,,SHIRT-ABAPS-02131,Azlyn Brown Asymmetric Pleated Shirt,Brown,M,SOWEARS,MM ALAM,LAHORE,4,4,0,0,5950
@@ -1459,7 +1460,7 @@ Barcode,AlternateBarcode,DesignNo,ItemName,ColorName,Sizes,Brand,Location,City,A
 17893,,SHIRT-AKPS-02162,Aries Khaki Pleated Shirt,Khaki,XS,SOWEARS,MM ALAM,LAHORE,2,2,0,0,5950
 17894,,SHIRT-AKPS-02162,Aries Khaki Pleated Shirt,Khaki,S,SOWEARS,MM ALAM,LAHORE,4,4,0,0,5950
 17895,,SHIRT-AKPS-02162,Aries Khaki Pleated Shirt,Khaki,M,SOWEARS,MM ALAM,LAHORE,5,5,0,0,5950
-17896,,SHIRT-AKPS-02162,Aries Khaki Pleated Shirt,Khaki,L,SOWEARS,MM ALAM,LAHORE,5,5,0,0,5950
+17896,,SHIRT-AKPS-02162,Aries Khaki Pleated Shirt,Khaki,L,SOWEARS,MM ALAM,LAHORE,4,4,0,0,5950
 17897,,SHIRT-AKPS-02162,Aries Khaki Pleated Shirt,Khaki,XL,SOWEARS,MM ALAM,LAHORE,2,2,0,0,5950
 17898,,SHIRT-AKPS-02162,Aries Khaki Pleated Shirt,Khaki,XXL,SOWEARS,MM ALAM,LAHORE,1,1,0,0,5950
 17899,,PANTS-AKP-02163,Aries Khaki Pants,Khaki,XS,SOWEARS,MM ALAM,LAHORE,2,2,0,0,5950
@@ -1496,24 +1497,24 @@ Barcode,AlternateBarcode,DesignNo,ItemName,ColorName,Sizes,Brand,Location,City,A
 17994,,DRS-AMTDV-02178,Ariel Maroon Textured Dress V3,Maroon,XXL,SOWEARS,MM ALAM,LAHORE,1,1,0,0,9950
 17995,,SHIRT-LBVCS-02179,Lucent Brown Velvet Cutwork Shirt,Brown,XS,SOWEARS,MM ALAM,LAHORE,1,1,0,0,7950
 17996,,SHIRT-LBVCS-02179,Lucent Brown Velvet Cutwork Shirt,Brown,S,SOWEARS,MM ALAM,LAHORE,4,4,0,0,7950
-17997,,SHIRT-LBVCS-02179,Lucent Brown Velvet Cutwork Shirt,Brown,M,SOWEARS,MM ALAM,LAHORE,2,2,0,0,7950
+17997,,SHIRT-LBVCS-02179,Lucent Brown Velvet Cutwork Shirt,Brown,M,SOWEARS,MM ALAM,LAHORE,1,1,0,0,7950
 17998,,SHIRT-LBVCS-02179,Lucent Brown Velvet Cutwork Shirt,Brown,L,SOWEARS,MM ALAM,LAHORE,3,3,0,0,7950
 17999,,SHIRT-LBVCS-02179,Lucent Brown Velvet Cutwork Shirt,Brown,XL,SOWEARS,MM ALAM,LAHORE,2,2,0,0,7950
 18000,,SHIRT-LBVCS-02179,Lucent Brown Velvet Cutwork Shirt,Brown,XXL,SOWEARS,MM ALAM,LAHORE,2,2,0,0,7950
 18001,,PANTS-LBVCP-02180,Lucent Brown Velvet Cutwork Pants,Brown,XS,SOWEARS,MM ALAM,LAHORE,1,1,0,0,6950
-18002,,PANTS-LBVCP-02180,Lucent Brown Velvet Cutwork Pants,Brown,S,SOWEARS,MM ALAM,LAHORE,4,4,0,0,6950
+18002,,PANTS-LBVCP-02180,Lucent Brown Velvet Cutwork Pants,Brown,S,SOWEARS,MM ALAM,LAHORE,3,3,0,0,6950
 18003,,PANTS-LBVCP-02180,Lucent Brown Velvet Cutwork Pants,Brown,M,SOWEARS,MM ALAM,LAHORE,3,3,0,0,6950
 18004,,PANTS-LBVCP-02180,Lucent Brown Velvet Cutwork Pants,Brown,L,SOWEARS,MM ALAM,LAHORE,2,2,0,0,6950
 18005,,PANTS-LBVCP-02180,Lucent Brown Velvet Cutwork Pants,Brown,XL,SOWEARS,MM ALAM,LAHORE,2,2,0,0,6950
 18006,,PANTS-LBVCP-02180,Lucent Brown Velvet Cutwork Pants,Brown,XXL,SOWEARS,MM ALAM,LAHORE,2,2,0,0,6950
 18007,,SHIRT-LBVCS-02181,Lucent Blue Velvet Cutwork Shirt,Blue ,XS,SOWEARS,MM ALAM,LAHORE,1,1,0,0,7950
 18008,,SHIRT-LBVCS-02181,Lucent Blue Velvet Cutwork Shirt,Blue ,S,SOWEARS,MM ALAM,LAHORE,2,2,0,0,7950
-18009,,SHIRT-LBVCS-02181,Lucent Blue Velvet Cutwork Shirt,Blue ,M,SOWEARS,MM ALAM,LAHORE,5,5,0,0,7950
+18009,,SHIRT-LBVCS-02181,Lucent Blue Velvet Cutwork Shirt,Blue ,M,SOWEARS,MM ALAM,LAHORE,4,4,0,0,7950
 18010,,SHIRT-LBVCS-02181,Lucent Blue Velvet Cutwork Shirt,Blue ,L,SOWEARS,MM ALAM,LAHORE,4,4,0,0,7950
 18011,,SHIRT-LBVCS-02181,Lucent Blue Velvet Cutwork Shirt,Blue ,XL,SOWEARS,MM ALAM,LAHORE,2,2,0,0,7950
 18012,,SHIRT-LBVCS-02181,Lucent Blue Velvet Cutwork Shirt,Blue ,XXL,SOWEARS,MM ALAM,LAHORE,1,1,0,0,7950
 18013,,PANTS-LBVCP-02182,Lucent Blue Velvet Cutwork Pants,Blue ,XS,SOWEARS,MM ALAM,LAHORE,1,1,0,0,6950
-18014,,PANTS-LBVCP-02182,Lucent Blue Velvet Cutwork Pants,Blue ,S,SOWEARS,MM ALAM,LAHORE,2,2,0,0,6950
+18014,,PANTS-LBVCP-02182,Lucent Blue Velvet Cutwork Pants,Blue ,S,SOWEARS,MM ALAM,LAHORE,1,1,0,0,6950
 18015,,PANTS-LBVCP-02182,Lucent Blue Velvet Cutwork Pants,Blue ,M,SOWEARS,MM ALAM,LAHORE,5,5,0,0,6950
 18016,,PANTS-LBVCP-02182,Lucent Blue Velvet Cutwork Pants,Blue ,L,SOWEARS,MM ALAM,LAHORE,5,5,0,0,6950
 18017,,PANTS-LBVCP-02182,Lucent Blue Velvet Cutwork Pants,Blue ,XL,SOWEARS,MM ALAM,LAHORE,1,1,0,0,6950
@@ -1581,7 +1582,7 @@ Barcode,AlternateBarcode,DesignNo,ItemName,ColorName,Sizes,Brand,Location,City,A
 18318,,SHIRT-VNBS-02237,Vianne Navy Bow Shirt,Default,XS,SOWEARS,MM ALAM,LAHORE,2,2,0,0,5950
 18319,,SHIRT-VNBS-02237,Vianne Navy Bow Shirt,Default,S,SOWEARS,MM ALAM,LAHORE,4,4,0,0,5950
 18320,,SHIRT-VNBS-02237,Vianne Navy Bow Shirt,Default,M,SOWEARS,MM ALAM,LAHORE,5,5,0,0,5950
-18321,,SHIRT-VNBS-02237,Vianne Navy Bow Shirt,Default,L,SOWEARS,MM ALAM,LAHORE,5,5,0,0,5950
+18321,,SHIRT-VNBS-02237,Vianne Navy Bow Shirt,Default,L,SOWEARS,MM ALAM,LAHORE,4,4,0,0,5950
 18322,,SHIRT-VNBS-02237,Vianne Navy Bow Shirt,Default,XL,SOWEARS,MM ALAM,LAHORE,2,2,0,0,5950
 18323,,SHIRT-VNBS-02237,Vianne Navy Bow Shirt,Default,XXL,SOWEARS,MM ALAM,LAHORE,2,2,0,0,5950
 18342,,SCENT-RP-02241,Roselle Perfume,Default,Default,SOWEARS,MM ALAM,LAHORE,17,17,0,0,3950
