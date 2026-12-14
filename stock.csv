@@ -357,10 +357,10 @@ Barcode,AlternateBarcode,DesignNo,ItemName,ColorName,Sizes,Brand,Location,City,A
 15336,,PANTS-EBCSSP-01673,Enid Black Contrast Soft Sweat Pants,Black,XXL,SOWEARS,MM ALAM,LAHORE,1,1,0,0,5950
 15350,,SHIRT-SMLS-01679,Snuggie Matcha Lounge Shirt,Default,S,SOWEARS,MM ALAM,LAHORE,2,2,0,0,4950
 15351,,SHIRT-SMLS-01679,Snuggie Matcha Lounge Shirt,Default,M,SOWEARS,MM ALAM,LAHORE,2,2,0,0,4950
-15352,,SHIRT-SMLS-01679,Snuggie Matcha Lounge Shirt,Default,L,SOWEARS,MM ALAM,LAHORE,2,2,0,0,4950
+15352,,SHIRT-SMLS-01679,Snuggie Matcha Lounge Shirt,Default,L,SOWEARS,MM ALAM,LAHORE,1,1,0,0,4950
 15356,,PANTS-SMLP-01680,Snuggie Matcha Lounge Pants,Default,S,SOWEARS,MM ALAM,LAHORE,2,2,0,0,2950
 15357,,PANTS-SMLP-01680,Snuggie Matcha Lounge Pants,Default,M,SOWEARS,MM ALAM,LAHORE,2,2,0,0,2950
-15358,,PANTS-SMLP-01680,Snuggie Matcha Lounge Pants,Default,L,SOWEARS,MM ALAM,LAHORE,2,2,0,0,2950
+15358,,PANTS-SMLP-01680,Snuggie Matcha Lounge Pants,Default,L,SOWEARS,MM ALAM,LAHORE,1,1,0,0,2950
 15365,,PANTS-BCLP-01684,Brulee Coffee Lounge Pants,Default,S,SOWEARS,MM ALAM,LAHORE,2,2,0,0,2950
 15366,,PANTS-BCLP-01684,Brulee Coffee Lounge Pants,Default,M,SOWEARS,MM ALAM,LAHORE,1,1,0,0,2950
 15367,,PANTS-BCLP-01684,Brulee Coffee Lounge Pants,Default,L,SOWEARS,MM ALAM,LAHORE,1,1,0,0,2950
@@ -1610,7 +1610,7 @@ Barcode,AlternateBarcode,DesignNo,ItemName,ColorName,Sizes,Brand,Location,City,A
 18396,,DRS-RPBLDV-02260,Reese Pleated Black Long Dress V2,Black,XXL,SOWEARS,MM ALAM,LAHORE,2,2,0,0,11950
 18477,,SHIRT-KSCCPS-02276,Kristy Sage Cinched Crisscross Panel Shirt,Sage,XS,SOWEARS,MM ALAM,LAHORE,1,1,0,0,5950
 18478,,SHIRT-KSCCPS-02276,Kristy Sage Cinched Crisscross Panel Shirt,Sage,S,SOWEARS,MM ALAM,LAHORE,4,4,0,0,5950
-18479,,SHIRT-KSCCPS-02276,Kristy Sage Cinched Crisscross Panel Shirt,Sage,M,SOWEARS,MM ALAM,LAHORE,5,5,0,0,5950
+18479,,SHIRT-KSCCPS-02276,Kristy Sage Cinched Crisscross Panel Shirt,Sage,M,SOWEARS,MM ALAM,LAHORE,4,4,0,0,5950
 18480,,SHIRT-KSCCPS-02276,Kristy Sage Cinched Crisscross Panel Shirt,Sage,L,SOWEARS,MM ALAM,LAHORE,5,5,0,0,5950
 18481,,SHIRT-KSCCPS-02276,Kristy Sage Cinched Crisscross Panel Shirt,Sage,XL,SOWEARS,MM ALAM,LAHORE,2,2,0,0,5950
 18482,,SHIRT-KSCCPS-02276,Kristy Sage Cinched Crisscross Panel Shirt,Sage,XXL,SOWEARS,MM ALAM,LAHORE,2,2,0,0,5950
