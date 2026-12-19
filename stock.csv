@@ -1,6 +1,6 @@
 Barcode,AlternateBarcode,DesignNo,ItemName,ColorName,Sizes,Brand,Location,City,AvailableforSales,BalanceStock,Hold,Intransit,RetailPrice
 730,,PKG-GBP-0349,Gift Box Packaging,Default,Default,SOWEARS,MM ALAM,LAHORE,3,3,0,0,390
-3486,,shopping bag -002,Sowears Shopping Bag,Default,M,SOWEARS,MM ALAM,LAHORE,371,371,0,0,30
+3486,,shopping bag -002,Sowears Shopping Bag,Default,M,SOWEARS,MM ALAM,LAHORE,370,370,0,0,30
 5313,,ACS-0900-111,Essential Chiffon Hijab / Stole - Beige,Beige,Default,SOWEARS,MM ALAM,LAHORE,15,15,0,0,1450
 5314,,ACS-0901-112,Essential Chiffon Hijab / Stole - Black,Black,Default,SOWEARS,MM ALAM,LAHORE,14,14,0,0,1450
 5315,,STOLE-0902-113,Essential Chiffon Hijab / Stole - Blush,Default,Default,SOWEARS,MM ALAM,LAHORE,15,15,0,0,1450
@@ -73,7 +73,7 @@ Barcode,AlternateBarcode,DesignNo,ItemName,ColorName,Sizes,Brand,Location,City,A
 11415,,PANTS-LLTP-00776,Lullaby Lounge Trouser Pants,Default,S,SOWEARS,MM ALAM,LAHORE,3,3,0,0,2950
 11416,,PANTS-LLTP-00776,Lullaby Lounge Trouser Pants,Default,XL,SOWEARS,MM ALAM,LAHORE,1,1,0,0,2950
 11462,,ACS-LS-00795,Lullaby Scrunchie,Default,Default,SOWEARS,MM ALAM,LAHORE,1,1,0,0,590
-11711,,ACC-PSB-0024141111,Perfume Shopping Bag,Default,Default,SOWEARS,MM ALAM,LAHORE,138,138,0,0,30
+11711,,ACC-PSB-0024141111,Perfume Shopping Bag,Default,Default,SOWEARS,MM ALAM,LAHORE,137,137,0,0,30
 11736,,DRS-IPLD-00884,Icelyn Panel Long Dress,Default,L,SOWEARS,MM ALAM,LAHORE,2,2,0,0,8950
 11748,,ACS-BSPMH-00886,Breathable Soft Plum Modal Hijab,Default,Default,SOWEARS,MM ALAM,LAHORE,4,4,0,0,1450
 12078,,PANTS-EBP-00983,Eluna Black Pants,Black,S,SOWEARS,MM ALAM,LAHORE,2,2,0,0,6950
@@ -118,7 +118,7 @@ Barcode,AlternateBarcode,DesignNo,ItemName,ColorName,Sizes,Brand,Location,City,A
 13639,,SHIRT-DDBDS-01329,Dalary Denim Button Down Shirt,Default,XXL,SOWEARS,MM ALAM,LAHORE,1,1,0,0,6950
 13649,,MINI-MCCOSFG-28-01336,Mini Coralis Co Ord Set For Girls 28,Default,28,SOWEARS,MM ALAM,LAHORE,1,1,0,0,3850
 13802,,PANTS-QBP-01363,Quinn Blue Pants,Default,S,SOWEARS,MM ALAM,LAHORE,2,2,0,0,3950
-13814,,SCENT-PM-01370,Pistachio Madness Body Mist,Default,Default,SOWEARS,MM ALAM,LAHORE,25,25,0,0,1950
+13814,,SCENT-PM-01370,Pistachio Madness Body Mist,Default,Default,SOWEARS,MM ALAM,LAHORE,24,24,0,0,1950
 13815,,SCENT-MB-01371,Morning Blush Body Mist,Default,Default,SOWEARS,MM ALAM,LAHORE,27,27,0,0,1950
 13816,,SCENT-LA-01372,Lychee Allure Body Mist,Default,Default,SOWEARS,MM ALAM,LAHORE,9,9,0,0,1950
 13817,,SCENT-MM-01373,Musk Mallow Body Mist,Default,Default,SOWEARS,MM ALAM,LAHORE,10,10,0,0,1950
@@ -488,7 +488,7 @@ Barcode,AlternateBarcode,DesignNo,ItemName,ColorName,Sizes,Brand,Location,City,A
 15694,,ACS-APNE-01752,Aurelian Petal Knot Earrings,Default,Default,SOWEARS,MM ALAM,LAHORE,2,2,0,0,1450
 15695,,ACS-CMPE-01753,Caspian Manor Pearl Earrings,Default,Default,SOWEARS,MM ALAM,LAHORE,4,4,0,0,1450
 15696,,ACS-MSE-01754,Molten Shadow Earrings,Default,Default,SOWEARS,MM ALAM,LAHORE,6,6,0,0,1450
-15697,,ACS-ACE-01755,Auric Crumple Earrings,Default,Default,SOWEARS,MM ALAM,LAHORE,2,2,0,0,1450
+15697,,ACS-ACE-01755,Auric Crumple Earrings,Default,Default,SOWEARS,MM ALAM,LAHORE,1,1,0,0,1450
 15698,,ACS-MBE-01756,Meadow Bloom Earrings,Default,Default,SOWEARS,MM ALAM,LAHORE,3,3,0,0,1450
 15699,,ACS-LPE-01757,Luna Pearl Earrings,Default,Default,SOWEARS,MM ALAM,LAHORE,2,2,0,0,1450
 15700,,ACS-HJE-01758,Hannah Jewel Earrings,Default,Default,SOWEARS,MM ALAM,LAHORE,5,5,0,0,1450
@@ -976,7 +976,7 @@ Barcode,AlternateBarcode,DesignNo,ItemName,ColorName,Sizes,Brand,Location,City,A
 17072,,ACS-BEN-02020,Belle Eclat Necklace,Default,Default,SOWEARS,MM ALAM,LAHORE,7,7,0,0,1250
 17073,,ACS-VLN-02021,Velisse Lune Necklace,Default,Default,SOWEARS,MM ALAM,LAHORE,7,7,0,0,1250
 17074,,ACS-AIN-02022,Althia Imperial Necklace,Default,Default,SOWEARS,MM ALAM,LAHORE,9,9,0,0,1250
-17075,,ACS-ALN-02023,Avy Luxe Necklace,Default,Default,SOWEARS,MM ALAM,LAHORE,5,5,0,0,1250
+17075,,ACS-ALN-02023,Avy Luxe Necklace,Default,Default,SOWEARS,MM ALAM,LAHORE,4,4,0,0,1250
 17076,,ACS-BPN-02024,Belliora Pearling Necklace,Default,Default,SOWEARS,MM ALAM,LAHORE,5,5,0,0,1250
 17079,,ACS-DAN-02027,Divine Amour Necklace,Default,Default,SOWEARS,MM ALAM,LAHORE,8,8,0,0,1250
 17097,,DRS-MFLLDV-02030,Monroe Floral Lace Long Dress V2,Default,XXL,SOWEARS,MM ALAM,LAHORE,1,1,0,0,9950
@@ -1539,7 +1539,7 @@ Barcode,AlternateBarcode,DesignNo,ItemName,ColorName,Sizes,Brand,Location,City,A
 18211,,DRS-RPMLDV-02215,Reese Pleated Maroon Long Dress V2,Maroon,XS,SOWEARS,MM ALAM,LAHORE,1,1,0,0,11950
 18212,,DRS-RPMLDV-02215,Reese Pleated Maroon Long Dress V2,Maroon,S,SOWEARS,MM ALAM,LAHORE,3,3,0,0,11950
 18213,,DRS-RPMLDV-02215,Reese Pleated Maroon Long Dress V2,Maroon,M,SOWEARS,MM ALAM,LAHORE,0,0,0,0,11950
-18214,,DRS-RPMLDV-02215,Reese Pleated Maroon Long Dress V2,Maroon,L,SOWEARS,MM ALAM,LAHORE,4,4,0,0,11950
+18214,,DRS-RPMLDV-02215,Reese Pleated Maroon Long Dress V2,Maroon,L,SOWEARS,MM ALAM,LAHORE,3,3,0,0,11950
 18215,,DRS-RPMLDV-02215,Reese Pleated Maroon Long Dress V2,Maroon,XL,SOWEARS,MM ALAM,LAHORE,1,1,0,0,11950
 18216,,DRS-RPMLDV-02215,Reese Pleated Maroon Long Dress V2,Maroon,XXL,SOWEARS,MM ALAM,LAHORE,1,1,0,0,11950
 18229,,SHIRT-FBKCS-02218,Faelina Black Knot Closure Shirt,Black,XS,SOWEARS,MM ALAM,LAHORE,2,2,0,0,5950
@@ -1671,8 +1671,8 @@ Barcode,AlternateBarcode,DesignNo,ItemName,ColorName,Sizes,Brand,Location,City,A
 18603,,ACS-PAGS-02296,Pearla Ash Grey Stole / Hijab,Default,Default,SOWEARS,MM ALAM,LAHORE,15,15,0,0,1950
 18610,,DRS-RPLPLD-02298,Reese Pleated Light Pink Long Dress,Light Pink,XS,SOWEARS,MM ALAM,LAHORE,1,1,0,0,11950
 18611,,DRS-RPLPLD-02298,Reese Pleated Light Pink Long Dress,Light Pink,S,SOWEARS,MM ALAM,LAHORE,2,2,0,0,11950
-18612,,DRS-RPLPLD-02298,Reese Pleated Light Pink Long Dress,Light Pink,M,SOWEARS,MM ALAM,LAHORE,1,1,0,0,11950
-18613,,DRS-RPLPLD-02298,Reese Pleated Light Pink Long Dress,Light Pink,L,SOWEARS,MM ALAM,LAHORE,3,3,0,0,11950
+18612,,DRS-RPLPLD-02298,Reese Pleated Light Pink Long Dress,Light Pink,M,SOWEARS,MM ALAM,LAHORE,0,0,0,0,11950
+18613,,DRS-RPLPLD-02298,Reese Pleated Light Pink Long Dress,Light Pink,L,SOWEARS,MM ALAM,LAHORE,1,1,0,0,11950
 18614,,DRS-RPLPLD-02298,Reese Pleated Light Pink Long Dress,Light Pink,XL,SOWEARS,MM ALAM,LAHORE,2,2,0,0,11950
 18622,,SHIRT-AOCPS-02300,Averie Oatmeal Contrast Pleated Shirt,Default,XS,SOWEARS,MM ALAM,LAHORE,2,2,0,0,5950
 18623,,SHIRT-AOCPS-02300,Averie Oatmeal Contrast Pleated Shirt,Default,S,SOWEARS,MM ALAM,LAHORE,3,3,0,0,5950
