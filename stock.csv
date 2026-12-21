@@ -1,6 +1,6 @@
 Barcode,AlternateBarcode,DesignNo,ItemName,ColorName,Sizes,Brand,Location,City,AvailableforSales,BalanceStock,Hold,Intransit,RetailPrice
 0000730,,PKG-GBP-0349,Gift Box Packaging,Default,Default,SOWEARS,MM ALAM,LAHORE,3,3,0,0,390
-0003486,,shopping bag -002,Sowears Shopping Bag,Default,M,SOWEARS,MM ALAM,LAHORE,335,335,0,0,30
+0003486,,shopping bag -002,Sowears Shopping Bag,Default,M,SOWEARS,MM ALAM,LAHORE,334,334,0,0,30
 0005313,,ACS-0900-111,Essential Chiffon Hijab / Stole - Beige,Beige,Default,SOWEARS,MM ALAM,LAHORE,15,15,0,0,1450
 0005314,,ACS-0901-112,Essential Chiffon Hijab / Stole - Black,Black,Default,SOWEARS,MM ALAM,LAHORE,12,12,0,0,1450
 0005315,,STOLE-0902-113,Essential Chiffon Hijab / Stole - Blush,Default,Default,SOWEARS,MM ALAM,LAHORE,15,15,0,0,1450
@@ -778,7 +778,7 @@ Barcode,AlternateBarcode,DesignNo,ItemName,ColorName,Sizes,Brand,Location,City,A
 0016726,,SKIRT-SCBS-01953,Sable Crochet Beige Skirt,Beige,M,SOWEARS,MM ALAM,LAHORE,1,1,0,0,5950
 0016727,,SKIRT-SCBS-01953,Sable Crochet Beige Skirt,Beige,L,SOWEARS,MM ALAM,LAHORE,1,1,0,0,5950
 0016733,,ACS-ZBWCU-00322,Zion Black Waist Cover Up,Black,L,SOWEARS,MM ALAM,LAHORE,3,3,0,0,3950
-0016750,,DRS-VTSTT-01954,Valen Threaded Stripe Textured Tunic,Default,M,SOWEARS,MM ALAM,LAHORE,4,4,0,0,7950
+0016750,,DRS-VTSTT-01954,Valen Threaded Stripe Textured Tunic,Default,M,SOWEARS,MM ALAM,LAHORE,3,3,0,0,7950
 0016753,,DRS-VTSTT-01954,Valen Threaded Stripe Textured Tunic,Default,XXL,SOWEARS,MM ALAM,LAHORE,2,2,0,0,7950
 0016775,,SHIRT-MBYSAS-01958,Milton Butter Yellow Stripes Asymmetric Shirt,B.Yellow,XXL,SOWEARS,MM ALAM,LAHORE,1,1,0,0,5950
 0016777,,SKIRT-MBYSS-01959,Milton Butter Yellow Stripes Skirt,B.Yellow,S,SOWEARS,MM ALAM,LAHORE,1,1,0,0,5950
@@ -1206,7 +1206,7 @@ Barcode,AlternateBarcode,DesignNo,ItemName,ColorName,Sizes,Brand,Location,City,A
 0017535,,DRS-SBPPD-02101,Stevie Brown Polka Pleat Dress,Brown,XL,SOWEARS,MM ALAM,LAHORE,2,2,0,0,8950
 0017536,,DRS-SBPPD-02101,Stevie Brown Polka Pleat Dress,Brown,XXL,SOWEARS,MM ALAM,LAHORE,2,2,0,0,8950
 0017537,,DRS-MBVTPD-02102,Marcella Black Velvet Tulle Panel Dress,Black,XS,SOWEARS,MM ALAM,LAHORE,2,2,0,0,12950
-0017538,,DRS-MBVTPD-02102,Marcella Black Velvet Tulle Panel Dress,Black,S,SOWEARS,MM ALAM,LAHORE,1,1,0,0,12950
+0017538,,DRS-MBVTPD-02102,Marcella Black Velvet Tulle Panel Dress,Black,S,SOWEARS,MM ALAM,LAHORE,0,0,0,0,12950
 0017539,,DRS-MBVTPD-02102,Marcella Black Velvet Tulle Panel Dress,Black,M,SOWEARS,MM ALAM,LAHORE,0,0,0,0,12950
 0017540,,DRS-MBVTPD-02102,Marcella Black Velvet Tulle Panel Dress,Black,L,SOWEARS,MM ALAM,LAHORE,3,3,0,0,12950
 0017541,,DRS-MBVTPD-02102,Marcella Black Velvet Tulle Panel Dress,Black,XL,SOWEARS,MM ALAM,LAHORE,2,2,0,0,12950
@@ -1391,8 +1391,8 @@ Barcode,AlternateBarcode,DesignNo,ItemName,ColorName,Sizes,Brand,Location,City,A
 0017878,,SHIRT-VPLSACV-02159,Vanessa Polka Lace Shirt And Cape V2,Default,L,SOWEARS,MM ALAM,LAHORE,1,1,0,0,6950
 0017879,,SHIRT-VPLSACV-02159,Vanessa Polka Lace Shirt And Cape V2,Default,XL,SOWEARS,MM ALAM,LAHORE,2,2,0,0,6950
 0017893,,SHIRT-AKPS-02162,Aries Khaki Pleated Shirt,Khaki,XS,SOWEARS,MM ALAM,LAHORE,1,1,0,0,5950
-0017894,,SHIRT-AKPS-02162,Aries Khaki Pleated Shirt,Khaki,S,SOWEARS,MM ALAM,LAHORE,5,5,0,0,5950
-0017895,,SHIRT-AKPS-02162,Aries Khaki Pleated Shirt,Khaki,M,SOWEARS,MM ALAM,LAHORE,4,4,0,0,5950
+0017894,,SHIRT-AKPS-02162,Aries Khaki Pleated Shirt,Khaki,S,SOWEARS,MM ALAM,LAHORE,4,4,0,0,5950
+0017895,,SHIRT-AKPS-02162,Aries Khaki Pleated Shirt,Khaki,M,SOWEARS,MM ALAM,LAHORE,5,5,0,0,5950
 0017896,,SHIRT-AKPS-02162,Aries Khaki Pleated Shirt,Khaki,L,SOWEARS,MM ALAM,LAHORE,4,4,0,0,5950
 0017897,,SHIRT-AKPS-02162,Aries Khaki Pleated Shirt,Khaki,XL,SOWEARS,MM ALAM,LAHORE,2,2,0,0,5950
 0017898,,SHIRT-AKPS-02162,Aries Khaki Pleated Shirt,Khaki,XXL,SOWEARS,MM ALAM,LAHORE,1,1,0,0,5950
