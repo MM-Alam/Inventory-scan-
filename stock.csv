@@ -1,6 +1,6 @@
 Barcode,AlternateBarcode,DesignNo,ItemName,ColorName,Sizes,Brand,Location,City,AvailableforSales,BalanceStock,Hold,Intransit,RetailPrice
 730,,PKG-GBP-0349,Gift Box Packaging,Default,Default,SOWEARS,MM ALAM,LAHORE,3,3,0,0,390
-3486,,shopping bag -002,Sowears Shopping Bag,Default,M,SOWEARS,MM ALAM,LAHORE,331,331,0,0,30
+3486,,shopping bag -002,Sowears Shopping Bag,Default,M,SOWEARS,MM ALAM,LAHORE,329,329,0,0,30
 5313,,ACS-0900-111,Essential Chiffon Hijab / Stole - Beige,Beige,Default,SOWEARS,MM ALAM,LAHORE,15,15,0,0,1450
 5314,,ACS-0901-112,Essential Chiffon Hijab / Stole - Black,Black,Default,SOWEARS,MM ALAM,LAHORE,12,12,0,0,1450
 5315,,STOLE-0902-113,Essential Chiffon Hijab / Stole - Blush,Default,Default,SOWEARS,MM ALAM,LAHORE,15,15,0,0,1450
@@ -303,7 +303,7 @@ Barcode,AlternateBarcode,DesignNo,ItemName,ColorName,Sizes,Brand,Location,City,A
 15208,,SKIRT-MPDS-01655,Minsio Polka Dots Skirt,Default,L,SOWEARS,MM ALAM,LAHORE,4,4,0,0,5950
 15209,,SKIRT-MPDS-01655,Minsio Polka Dots Skirt,Default,XL,SOWEARS,MM ALAM,LAHORE,2,2,0,0,5950
 15210,,SKIRT-MPDS-01655,Minsio Polka Dots Skirt,Default,XXL,SOWEARS,MM ALAM,LAHORE,2,2,0,0,5950
-15212,,SHIRT-MPDS-01654,Minsio Polka Dots Shirt,Default,S,SOWEARS,MM ALAM,LAHORE,3,3,0,0,5950
+15212,,SHIRT-MPDS-01654,Minsio Polka Dots Shirt,Default,S,SOWEARS,MM ALAM,LAHORE,2,2,0,0,5950
 15213,,SHIRT-MPDS-01654,Minsio Polka Dots Shirt,Default,M,SOWEARS,MM ALAM,LAHORE,3,3,0,0,5950
 15214,,SHIRT-MPDS-01654,Minsio Polka Dots Shirt,Default,L,SOWEARS,MM ALAM,LAHORE,5,5,0,0,5950
 15215,,SHIRT-MPDS-01654,Minsio Polka Dots Shirt,Default,XL,SOWEARS,MM ALAM,LAHORE,2,2,0,0,5950
@@ -345,7 +345,7 @@ Barcode,AlternateBarcode,DesignNo,ItemName,ColorName,Sizes,Brand,Location,City,A
 15329,,SHIRT-EBCSSS-01672,Enid Black Contrast Soft Sweat Shirt,Black,XL,SOWEARS,MM ALAM,LAHORE,1,1,0,0,5950
 15330,,SHIRT-EBCSSS-01672,Enid Black Contrast Soft Sweat Shirt,Black,XXL,SOWEARS,MM ALAM,LAHORE,1,1,0,0,5950
 15332,,PANTS-EBCSSP-01673,Enid Black Contrast Soft Sweat Pants,Black,S,SOWEARS,MM ALAM,LAHORE,1,1,0,0,5950
-15333,,PANTS-EBCSSP-01673,Enid Black Contrast Soft Sweat Pants,Black,M,SOWEARS,MM ALAM,LAHORE,1,1,0,0,5950
+15333,,PANTS-EBCSSP-01673,Enid Black Contrast Soft Sweat Pants,Black,M,SOWEARS,MM ALAM,LAHORE,0,0,0,0,5950
 15334,,PANTS-EBCSSP-01673,Enid Black Contrast Soft Sweat Pants,Black,L,SOWEARS,MM ALAM,LAHORE,2,2,0,0,5950
 15335,,PANTS-EBCSSP-01673,Enid Black Contrast Soft Sweat Pants,Black,XL,SOWEARS,MM ALAM,LAHORE,1,1,0,0,5950
 15336,,PANTS-EBCSSP-01673,Enid Black Contrast Soft Sweat Pants,Black,XXL,SOWEARS,MM ALAM,LAHORE,1,1,0,0,5950
@@ -990,7 +990,7 @@ Barcode,AlternateBarcode,DesignNo,ItemName,ColorName,Sizes,Brand,Location,City,A
 17176,,SHIRT-FWEAS-02044,Femmora White Embroidered Asymmetric Shirt,White,XS,SOWEARS,MM ALAM,LAHORE,0,0,0,0,6950
 17177,,SHIRT-FWEAS-02044,Femmora White Embroidered Asymmetric Shirt,White,S,SOWEARS,MM ALAM,LAHORE,1,1,0,0,6950
 17178,,SHIRT-FWEAS-02044,Femmora White Embroidered Asymmetric Shirt,White,M,SOWEARS,MM ALAM,LAHORE,4,4,0,0,6950
-17179,,SHIRT-FWEAS-02044,Femmora White Embroidered Asymmetric Shirt,White,L,SOWEARS,MM ALAM,LAHORE,4,4,0,0,6950
+17179,,SHIRT-FWEAS-02044,Femmora White Embroidered Asymmetric Shirt,White,L,SOWEARS,MM ALAM,LAHORE,3,3,0,0,6950
 17180,,SHIRT-FWEAS-02044,Femmora White Embroidered Asymmetric Shirt,White,XL,SOWEARS,MM ALAM,LAHORE,2,2,0,0,6950
 17181,,SHIRT-FWEAS-02044,Femmora White Embroidered Asymmetric Shirt,White,XXL,SOWEARS,MM ALAM,LAHORE,2,2,0,0,6950
 17191,,DRS-CBPLDV-02046,Casmee Brown Paisley Long Dress V2,Brown,L,SOWEARS,MM ALAM,LAHORE,1,1,0,0,8950
@@ -1250,7 +1250,7 @@ Barcode,AlternateBarcode,DesignNo,ItemName,ColorName,Sizes,Brand,Location,City,A
 17604,,PANTS-AWPP-02114,Aivy White Pleated Pants,White,S,SOWEARS,MM ALAM,LAHORE,3,3,0,0,6950
 17605,,PANTS-AWPP-02114,Aivy White Pleated Pants,White,M,SOWEARS,MM ALAM,LAHORE,4,4,0,0,6950
 17606,,PANTS-AWPP-02114,Aivy White Pleated Pants,White,L,SOWEARS,MM ALAM,LAHORE,5,5,0,0,6950
-17607,,PANTS-AWPP-02114,Aivy White Pleated Pants,White,XL,SOWEARS,MM ALAM,LAHORE,1,1,0,0,6950
+17607,,PANTS-AWPP-02114,Aivy White Pleated Pants,White,XL,SOWEARS,MM ALAM,LAHORE,0,0,0,0,6950
 17608,,PANTS-AWPP-02114,Aivy White Pleated Pants,White,XXL,SOWEARS,MM ALAM,LAHORE,2,2,0,0,6950
 17611,,DRS-SBVLD-02115,Shawn Brown Velvet Long Dress,Brown,M,SOWEARS,MM ALAM,LAHORE,5,5,0,0,8950
 17612,,DRS-SBVLD-02115,Shawn Brown Velvet Long Dress,Brown,L,SOWEARS,MM ALAM,LAHORE,5,5,0,0,8950
@@ -1628,7 +1628,7 @@ Barcode,AlternateBarcode,DesignNo,ItemName,ColorName,Sizes,Brand,Location,City,A
 18600,,DRS-BEBPD-02295,Biancha Earthy Brown Panel Dress,Brown,L,SOWEARS,MM ALAM,LAHORE,2,2,0,0,8950
 18601,,DRS-BEBPD-02295,Biancha Earthy Brown Panel Dress,Brown,XL,SOWEARS,MM ALAM,LAHORE,1,1,0,0,8950
 18602,,DRS-BEBPD-02295,Biancha Earthy Brown Panel Dress,Brown,XXL,SOWEARS,MM ALAM,LAHORE,1,1,0,0,8950
-18603,,ACS-PAGS-02296,Pearla Ash Grey Stole / Hijab,Default,Default,SOWEARS,MM ALAM,LAHORE,15,15,0,0,1950
+18603,,ACS-PAGS-02296,Pearla Ash Grey Stole / Hijab,Default,Default,SOWEARS,MM ALAM,LAHORE,13,13,0,0,1950
 18611,,DRS-RPLPLD-02298,Reese Pleated Light Pink Long Dress,Light Pink,S,SOWEARS,MM ALAM,LAHORE,2,2,0,0,11950
 18613,,DRS-RPLPLD-02298,Reese Pleated Light Pink Long Dress,Light Pink,L,SOWEARS,MM ALAM,LAHORE,1,1,0,0,11950
 18614,,DRS-RPLPLD-02298,Reese Pleated Light Pink Long Dress,Light Pink,XL,SOWEARS,MM ALAM,LAHORE,2,2,0,0,11950
