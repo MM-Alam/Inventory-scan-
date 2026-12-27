@@ -1,6 +1,6 @@
 Barcode,AlternateBarcode,DesignNo,ItemName,ColorName,Sizes,Brand,Location,City,AvailableforSales,BalanceStock,Hold,Intransit,RetailPrice
 730,,PKG-GBP-0349,Gift Box Packaging,Default,Default,SOWEARS,MM ALAM,LAHORE,3,3,0,0,390
-3486,,shopping bag -002,Sowears Shopping Bag,Default,M,SOWEARS,MM ALAM,LAHORE,254,254,0,0,30
+3486,,shopping bag -002,Sowears Shopping Bag,Default,M,SOWEARS,MM ALAM,LAHORE,253,253,0,0,30
 5313,,ACS-0900-111,Essential Chiffon Hijab / Stole - Beige,Beige,Default,SOWEARS,MM ALAM,LAHORE,15,15,0,0,1450
 5314,,ACS-0901-112,Essential Chiffon Hijab / Stole - Black,Black,Default,SOWEARS,MM ALAM,LAHORE,9,9,0,0,1450
 5315,,STOLE-0902-113,Essential Chiffon Hijab / Stole - Blush,Default,Default,SOWEARS,MM ALAM,LAHORE,14,14,0,0,1450
@@ -23,7 +23,7 @@ Barcode,AlternateBarcode,DesignNo,ItemName,ColorName,Sizes,Brand,Location,City,A
 7049,,Tights-BT-002,Basic Tights - Black,Black,S,SOWEARS,MM ALAM,LAHORE,4,4,0,0,1950
 7050,,Tights-BT-002,Basic Tights - Black,Black,XL,SOWEARS,MM ALAM,LAHORE,4,4,0,0,1950
 7051,,Tights-BT-002,Basic Tights - Black,Black,XS,SOWEARS,MM ALAM,LAHORE,9,9,0,0,1950
-7052,,Tights-BT-002,Basic Tights - Black,Black,XXL,SOWEARS,MM ALAM,LAHORE,5,5,0,0,1950
+7052,,Tights-BT-002,Basic Tights - Black,Black,XXL,SOWEARS,MM ALAM,LAHORE,4,4,0,0,1950
 7053,,Tights-WT-003,Basic Tights - White,White,L,SOWEARS,MM ALAM,LAHORE,10,10,0,0,1950
 7054,,Tights-WT-003,Basic Tights - White,White,M,SOWEARS,MM ALAM,LAHORE,6,6,0,0,1950
 7055,,Tights-WT-003,Basic Tights - White,White,S,SOWEARS,MM ALAM,LAHORE,5,5,0,0,1950
@@ -513,7 +513,7 @@ Barcode,AlternateBarcode,DesignNo,ItemName,ColorName,Sizes,Brand,Location,City,A
 15887,,DRS-DRBDMLD-01788,Drera Rose Blue Drape Mesh Long Dress,Blue ,XL,SOWEARS,MM ALAM,LAHORE,1,1,0,0,11950
 15890,,COAT-ZAZJB-01789,Zhen Black Active Zipper Jacket,Black,S,SOWEARS,MM ALAM,LAHORE,6,6,0,0,6950
 15891,,COAT-ZAZJB-01789,Zhen Black Active Zipper Jacket,Black,M,SOWEARS,MM ALAM,LAHORE,2,2,0,0,6950
-15892,,COAT-ZAZJB-01789,Zhen Black Active Zipper Jacket,Black,L,SOWEARS,MM ALAM,LAHORE,3,3,0,0,6950
+15892,,COAT-ZAZJB-01789,Zhen Black Active Zipper Jacket,Black,L,SOWEARS,MM ALAM,LAHORE,2,2,0,0,6950
 15893,,COAT-ZAZJB-01789,Zhen Black Active Zipper Jacket,Black,XL,SOWEARS,MM ALAM,LAHORE,2,2,0,0,6950
 15896,,COAT-ZAZJB-01790,Zhen Blue Active Zipper Jacket,Blue ,S,SOWEARS,MM ALAM,LAHORE,5,5,0,0,6950
 15897,,COAT-ZAZJB-01790,Zhen Blue Active Zipper Jacket,Blue ,M,SOWEARS,MM ALAM,LAHORE,4,4,0,0,6950
@@ -702,7 +702,7 @@ Barcode,AlternateBarcode,DesignNo,ItemName,ColorName,Sizes,Brand,Location,City,A
 16547,,SHIRT-KBADS-01923,Kruz Black Active Drawstring Shirt,Black,L,SOWEARS,MM ALAM,LAHORE,2,2,0,0,6950
 16548,,SHIRT-KBADS-01923,Kruz Black Active Drawstring Shirt,Black,XL,SOWEARS,MM ALAM,LAHORE,2,2,0,0,6950
 16599,,PANTS-ABABP-01926,Avie Black Active Balloon Pants,Black,S,SOWEARS,MM ALAM,LAHORE,3,3,0,0,5950
-16600,,PANTS-ABABP-01926,Avie Black Active Balloon Pants,Black,M,SOWEARS,MM ALAM,LAHORE,3,3,0,0,5950
+16600,,PANTS-ABABP-01926,Avie Black Active Balloon Pants,Black,M,SOWEARS,MM ALAM,LAHORE,2,2,0,0,5950
 16601,,PANTS-ABABP-01926,Avie Black Active Balloon Pants,Black,L,SOWEARS,MM ALAM,LAHORE,2,2,0,0,5950
 16602,,PANTS-ABABP-01926,Avie Black Active Balloon Pants,Black,XL,SOWEARS,MM ALAM,LAHORE,2,2,0,0,5950
 16640,,SHIRT-MISAS-01939,Milton Icy Stripes Asymmetric Shirt,Default,XS,SOWEARS,MM ALAM,LAHORE,1,1,0,0,5950
@@ -931,7 +931,7 @@ Barcode,AlternateBarcode,DesignNo,ItemName,ColorName,Sizes,Brand,Location,City,A
 17157,,DRS-KELD-02040,Kathleen Embellished Long Dress,Default,XXL,SOWEARS,MM ALAM,LAHORE,1,1,0,0,14450
 17158,,SHIRT-AG3FPS-02041,Alaska Green 3D Flower Panel Shirt,Green,XS,SOWEARS,MM ALAM,LAHORE,1,1,0,0,5950
 17159,,SHIRT-AG3FPS-02041,Alaska Green 3D Flower Panel Shirt,Green,S,SOWEARS,MM ALAM,LAHORE,3,3,0,0,5950
-17160,,SHIRT-AG3FPS-02041,Alaska Green 3D Flower Panel Shirt,Green,M,SOWEARS,MM ALAM,LAHORE,5,5,0,0,5950
+17160,,SHIRT-AG3FPS-02041,Alaska Green 3D Flower Panel Shirt,Green,M,SOWEARS,MM ALAM,LAHORE,4,4,0,0,5950
 17161,,SHIRT-AG3FPS-02041,Alaska Green 3D Flower Panel Shirt,Green,L,SOWEARS,MM ALAM,LAHORE,2,2,0,0,5950
 17162,,SHIRT-AG3FPS-02041,Alaska Green 3D Flower Panel Shirt,Green,XL,SOWEARS,MM ALAM,LAHORE,2,2,0,0,5950
 17163,,SHIRT-AG3FPS-02041,Alaska Green 3D Flower Panel Shirt,Green,XXL,SOWEARS,MM ALAM,LAHORE,2,2,0,0,5950
@@ -940,7 +940,7 @@ Barcode,AlternateBarcode,DesignNo,ItemName,ColorName,Sizes,Brand,Location,City,A
 17180,,SHIRT-FWEAS-02044,Femmora White Embroidered Asymmetric Shirt,White,XL,SOWEARS,MM ALAM,LAHORE,2,2,0,0,6950
 17181,,SHIRT-FWEAS-02044,Femmora White Embroidered Asymmetric Shirt,White,XXL,SOWEARS,MM ALAM,LAHORE,2,2,0,0,6950
 17191,,DRS-CBPLDV-02046,Casmee Brown Paisley Long Dress V2,Brown,L,SOWEARS,MM ALAM,LAHORE,1,1,0,0,8950
-17195,,SKIRT-RSLS-WV-02047,Rena Summer Lace Skirt - White V2,White,S,SOWEARS,MM ALAM,LAHORE,1,1,0,0,6950
+17195,,SKIRT-RSLS-WV-02047,Rena Summer Lace Skirt - White V2,White,S,SOWEARS,MM ALAM,LAHORE,0,0,0,0,6950
 17197,,SKIRT-RSLS-WV-02047,Rena Summer Lace Skirt - White V2,White,L,SOWEARS,MM ALAM,LAHORE,2,2,0,0,6950
 17198,,SKIRT-RSLS-WV-02047,Rena Summer Lace Skirt - White V2,White,XL,SOWEARS,MM ALAM,LAHORE,2,2,0,0,6950
 17199,,SKIRT-RSLS-WV-02047,Rena Summer Lace Skirt - White V2,White,XXL,SOWEARS,MM ALAM,LAHORE,2,2,0,0,6950
@@ -1028,7 +1028,7 @@ Barcode,AlternateBarcode,DesignNo,ItemName,ColorName,Sizes,Brand,Location,City,A
 17344,,SHIRT-RMBNSV-02071,Rosa Mist Blue Net Shirt V2,Blue ,XXL,SOWEARS,MM ALAM,LAHORE,2,2,0,0,5950
 17351,,DRS-MMBKLD-02073,Miralyn Maroon Bow Knot Long Dress,Maroon,XS,SOWEARS,MM ALAM,LAHORE,1,1,0,0,9950
 17352,,DRS-MMBKLD-02073,Miralyn Maroon Bow Knot Long Dress,Maroon,S,SOWEARS,MM ALAM,LAHORE,4,4,0,0,9950
-17353,,DRS-MMBKLD-02073,Miralyn Maroon Bow Knot Long Dress,Maroon,M,SOWEARS,MM ALAM,LAHORE,2,2,0,0,9950
+17353,,DRS-MMBKLD-02073,Miralyn Maroon Bow Knot Long Dress,Maroon,M,SOWEARS,MM ALAM,LAHORE,3,3,0,0,9950
 17354,,DRS-MMBKLD-02073,Miralyn Maroon Bow Knot Long Dress,Maroon,L,SOWEARS,MM ALAM,LAHORE,4,4,0,0,9950
 17355,,DRS-MMBKLD-02073,Miralyn Maroon Bow Knot Long Dress,Maroon,XL,SOWEARS,MM ALAM,LAHORE,2,2,0,0,9950
 17356,,DRS-MMBKLD-02073,Miralyn Maroon Bow Knot Long Dress,Maroon,XXL,SOWEARS,MM ALAM,LAHORE,2,2,0,0,9950
@@ -1517,7 +1517,7 @@ Barcode,AlternateBarcode,DesignNo,ItemName,ColorName,Sizes,Brand,Location,City,A
 18390,,PANTS-BIEBP-02259,Brylee Ivory Embroidered  Barrel Pants,ivory,XXL,SOWEARS,MM ALAM,LAHORE,2,2,0,0,3950
 18391,,DRS-RPBLDV-02260,Reese Pleated Black Long Dress V2,Black,XS,SOWEARS,MM ALAM,LAHORE,3,3,0,0,11950
 18392,,DRS-RPBLDV-02260,Reese Pleated Black Long Dress V2,Black,S,SOWEARS,MM ALAM,LAHORE,2,2,0,0,11950
-18393,,DRS-RPBLDV-02260,Reese Pleated Black Long Dress V2,Black,M,SOWEARS,MM ALAM,LAHORE,4,4,0,0,11950
+18393,,DRS-RPBLDV-02260,Reese Pleated Black Long Dress V2,Black,M,SOWEARS,MM ALAM,LAHORE,3,3,0,0,11950
 18394,,DRS-RPBLDV-02260,Reese Pleated Black Long Dress V2,Black,L,SOWEARS,MM ALAM,LAHORE,4,4,0,0,11950
 18396,,DRS-RPBLDV-02260,Reese Pleated Black Long Dress V2,Black,XXL,SOWEARS,MM ALAM,LAHORE,2,2,0,0,11950
 18477,,SHIRT-KSCCPS-02276,Kristy Sage Cinched Crisscross Panel Shirt,Sage,XS,SOWEARS,MM ALAM,LAHORE,1,1,0,0,5950
